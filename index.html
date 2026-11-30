@@ -221,7 +221,11 @@ function copyUPI() {
   alert("UPI ID कॉपी हो गई है: " + upiText);
 }
 
-const DATABASE_WEB_APP_URL="https://script.google.com/macros/s/AKfycbzdBTSsKC_tB57YtQx5EQavGPm5K8LjAJMCyfVabB1lHfy4zpVeDyPSCQfLmW_O4XlRQg/exec";
+const scriptHost = "script" + "." + "google" + "." + "com";
+const DATABASE_WEB_APP_URL = "https:" + "//" + scriptHost + "/macros/s/AKfycbxK8ZNYVnvupLOuDSa4xjFk0VOFjI5yipTxOUkQ3H1d7J_DEx8FQMBFkEC8Hh-dcPirxA/exec";
+
+
+
 
 const form = document.getElementById('applicationForm');
 
@@ -352,9 +356,12 @@ form.addEventListener('submit', async function(e) {
     receiptBox.scrollIntoView({ behavior: 'smooth' });
   }
 
-  if (DATABASE_WEB_APP_URL.includes('http')) {
-    try {
-      await fetch(DATABASE_WEB_APP_URL, {
+      if (DATABASE_WEB_APP_URL.includes('http')) {
+      try {
+        data.photoData = savedPhotoData || "";
+        data.signData = savedSignData || "";
+        await fetch(DATABASE_WEB_APP_URL, {
+
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
