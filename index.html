@@ -331,7 +331,8 @@ function saveLocalStudent(data, photo, sign) {
     const all = JSON.parse(localStorage.getItem('jks_students') || '{}');
     const rec = {
       found: true,
-      roll: "JKS-" + (data.aadhaar ? data.aadhaar.slice(-4) : Math.floor(1000 + Math.random() * 9000)),
+        roll: (data.class === "कक्षा 11" || data.class === "कक्षा 12" ? "UPS.1001" : (data.class === "कक्षा 9" || data.class === "कक्षा 10" ? "UPM.501" : "UPJ.101")),
+      
       name: data.student,
       guardian: data.guardian,
       dob: data.dob,
@@ -340,7 +341,8 @@ function saveLocalStudent(data, photo, sign) {
       phone: data.phone,
       school: data.school,
       address: data.address,
-      center: "रेहरा बाजार, बलरामपुर (उ.प्र.)",
+          center: "जीएल यादव इंटर कॉलेज, नया नगर, रेहरा बाज़ार, बलरामपुर",
+      
       photo: photo || (all[data.aadhaar] && all[data.aadhaar].photo) || "",
       sign: sign || (all[data.aadhaar] && all[data.aadhaar].sign) || ""
     };
