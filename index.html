@@ -503,11 +503,13 @@ if (type === 'result') { out.innerHTML = `<div style="border:2px solid #12305a; 
             <table style="width:100%; border-collapse:collapse; font-size:13px;">
               <tr>
                 <td style="width:38%; background:#f4f7fb; font-weight:bold; padding:8px; border:1px solid #12305a;">परीक्षा तिथि :</td>
-                <td contenteditable="true" style="width:62%; padding:8px; border:1px solid #12305a; background:#fffef0; font-weight:bold; color:#000; outline:none;" title="यहाँ क्लिक करके परीक्षा तिथि लिखें">${d.examDate || ''}</td>
+                    <td style="padding:6px; background:#fffbe6; font-weight:bold; color:#12305a;">${d.examDate || '13 दिसंबर, 2026 (सुबह 10:00 बजे)'}</td>
+
               </tr>
               <tr>
-                <td style="width:38%; background:#f4f7fb; font-weight:bold; padding:8px; border:1px solid #12305a;">परीक्षा केंद्र :</td>
-                <td contenteditable="true" style="width:62%; padding:8px; border:1px solid #12305a; background:#fffef0; font-weight:bold; color:#000; outline:none; min-height:30px;" title="यहाँ क्लिक करके परीक्षा केंद्र लिखें">${d.examCenter || ''}</td>
+                              <td style="padding:6px; background:#fffbe6; font-weight:bold; color:#12305a;">${d.examCenter || d.center || 'जीएल यादव इंटर कॉलेज, नया नगर, रेहरा बाज़ार, बलरामपुर'}</td>
+
+                
               </tr>
             </table>
           </div>
