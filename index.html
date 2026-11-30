@@ -228,6 +228,44 @@ const form = document.getElementById('applicationForm');
 form.addEventListener('submit', async function(e) {
   e.preventDefault();
   if (!form.reportValidity()) return;
+  // 1. 12 अंकों के असली UTR नंबर की सख्त जाँच
+  const utrVal = document.getElementById('utr').value.trim();
+  if (!/^[0-9]{12}$/.test(utrVal)) {
+    alert("❌ त्रुटि: कृपया पेमेंट का सही 12 अंकों का UTR / Transaction नंबर ही दर्ज करें (केवल 12 अंक)।");
+    document.getElementById('utr').focus();
+    return;
+  }
+
+  // 2. पेमेंट स्क्रीनशॉट की जाँच (केवल असली इमेज, आज की तारीख और कम से कम 15 KB साइज़)
+    const payFile = document.getElementById('payScreenshot').files[0];
+  
+  if (!payFile) {
+    alert("❌ त्रुटि: कृपया पेमेंट का स्क्रीनशॉट अपलोड करें।");
+    return;
+  }
+  if (!payFile.type.startsWith('image/') || payFile.size < 15360) {
+    alert("❌ त्रुटि: कृपया पेमेंट का स्पष्ट और असली स्क्रीनशॉट अपलोड करें (यह फ़ाइल मान्य नहीं है)।");
+    return;
+  }
+
+  // फ़ाइल की तारीख आज की है या नहीं इसकी जाँच
+  const fileDate = new Date(payFile.lastModified);
+  const today = new Date();
+  if (
+    fileDate.getDate() !== today.getDate() ||
+    fileDate.getMonth() !== today.getMonth() ||
+    fileDate.getFullYear() !== today.getFullYear()
+  ) {
+    alert("❌ त्रुटि: कृपया आज ही किए गए पेमेंट का ताज़ा स्क्रीनशॉट अपलोड करें (पुराना स्क्रीनशॉट मान्य नहीं है)।");
+    return;
+  }
+
+  // 3. सबमिट से पहले पेमेंट की पक्की पुष्टि (Confirmation Box)
+  const feeVal = document.getElementById('feeAmount').value;
+  const isConfirmed = confirm("⚠️ पेमेंट पुष्टि: क्या आपने ₹" + feeVal + " का भुगतान कर दिया है और सही 12 अंकों का UTR (" + utrVal + ") व आज के पेमेंट का स्क्रीनशॉट ही अपलोड किया है?\n\n(गलत जानकारी या फ़र्ज़ी स्क्रीनशॉट अपलोड करने पर आवेदन निरस्त कर दिया जाएगा।)");
+  if (!isConfirmed) {
+    return;
+  }
 
   const data = Object.fromEntries(new FormData(form).entries());
   data.consent = 'हाँ';
