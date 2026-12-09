@@ -100,6 +100,69 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     ✨ प्रबंधक: सुरेश कुमार — जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर) ✨
   </div>
 </div>
+ <!-- प्रबंधक जी का AI प्रेरणा संदेश -->
+<div style="text-align: center; margin: 15px auto 5px auto;">
+  <button type="button" id="prabandhakVoiceBtn" onclick="togglePrabandhakVoice()" style="background: linear-gradient(135deg, #1d4e89, #12305a); color: #facc15; border: 1.5px solid #eab308; padding: 10px 22px; border-radius: 25px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
+    🎙️ प्रबंधक जी का संदेश सुनें
+  </button>
+</div>
+
+<script>
+  let isPrabandhakVoiceOn = false;
+
+  function togglePrabandhakVoice() {
+    const btn = document.getElementById('prabandhakVoiceBtn');
+    if (!('speechSynthesis' in window)) return;
+
+    // बाकी दोनों आवाज़ें (डोनेशन और गैलरी) बंद करें ताकि आवाज़ न टकराए
+    if (typeof isDonateVoiceOn !== 'undefined' && isDonateVoiceOn) {
+      isDonateVoiceOn = false;
+      const dBtn = document.getElementById('jksDonateVoiceBtn');
+      if (dBtn) {
+        dBtn.innerHTML = "🔊 संस्था का विशेष संदेश सुनें (AI वॉइस)";
+        dBtn.style.background = "linear-gradient(135deg, #eab308, #ca8a04)";
+        dBtn.style.color = "#0f172a";
+      }
+    }
+    if (typeof isJksVoiceOn !== 'undefined' && isJksVoiceOn) {
+      isJksVoiceOn = false;
+      const gBtn = document.getElementById('aiVoiceBtn');
+      if (gBtn) {
+        gBtn.innerHTML = "🔊 कार्यक्रम की झलकियां सुनें (AI वॉइस)";
+        gBtn.style.backgroundColor = "#1d4e89";
+      }
+    }
+
+    isPrabandhakVoiceOn = !isPrabandhakVoiceOn;
+    window.speechSynthesis.cancel();
+
+    if (isPrabandhakVoiceOn) {
+      btn.innerHTML = "🔇 संदेश बंद करें";
+      btn.style.background = "#dc2626";
+      btn.style.color = "#ffffff";
+
+      const prabandhakMsg = "नमस्कार! मैं सुरेश कुमार, प्रबंधक, जन कल्याण संस्थान, रेहरा बाजार, बलरामपुर से आप सभी का स्वागत करता हूँ। सच्ची सफलता उसी को मिलती है, जो कठिन परिस्थितियों में भी अपने लक्ष्य और अच्छे कर्मों का साथ नहीं छोड़ता। मैं सभी विद्यार्थियों और अभिभावकों से अनुरोध करता हूँ कि आगामी मंडल स्तरीय प्रतियोगिता में बढ़-चढ़कर हिस्सा लें और अपनी प्रतिभा को नई पहचान दें। धन्यवाद।";
+
+      const msg = new SpeechSynthesisUtterance(prabandhakMsg);
+      msg.lang = 'hi-IN';
+      msg.rate = 0.92;
+
+      msg.onend = function() {
+        isPrabandhakVoiceOn = false;
+        btn.innerHTML = "🎙️ प्रबंधक जी का संदेश सुनें";
+        btn.style.background = "linear-gradient(135deg, #1d4e89, #12305a)";
+        btn.style.color = "#facc15";
+      };
+
+      window.speechSynthesis.speak(msg);
+    } else {
+      btn.innerHTML = "🎙️ प्रबंधक जी का संदेश सुनें";
+      btn.style.background = "linear-gradient(135deg, #1d4e89, #12305a)";
+      btn.style.color = "#facc15";
+    }
+  }
+</script>
+
    </section>
 <section class="soft" id="work">
   <div class="wrap">
