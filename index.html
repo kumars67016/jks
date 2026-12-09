@@ -68,18 +68,70 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   <button type="button" onclick="moveJksSlide(1)" style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(18,48,90,0.8); color:#fff; border:none; border-radius:50%; width:38px; height:38px; font-size:18px; cursor:pointer;">❯</button>
 </div>
 
+  <!-- AI वॉइस कमेंट्री बटन -->
+<div style="text-align: center; margin: 15px 0;">
+  <button type="button" id="aiVoiceBtn" onclick="toggleJksVoice()" style="background-color: #1d4e89; color: white; border: none; padding: 10px 22px; border-radius: 25px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.2);">
+    🔊 कार्यक्रम की झलकियां सुनें (AI वॉइस)
+  </button>
+</div>
+
 <script>
   let jksIdx = 0;
+  let isJksVoiceOn = false;
+
+  // सभी 14 स्लाइड्स (लाइन 53 से 65 तक) के लिए हिंदी विवरण
+  const jksVoiceNotes = [
+    "जन कल्याण संस्थान द्वारा आयोजित कार्यक्रम की पहली झलक।",
+    "शिक्षा और सामाजिक जागरूकता कार्यक्रम में उपस्थित अतिथि और बच्चे।",
+    "विद्यालय में बच्चों की बौद्धिक और मानसिक विकास प्रतियोगिता।",
+    "ग्रामीण क्षेत्र में शिक्षा के प्रति जागरूकता फैलाने का अभियान।",
+    "प्रतियोगिता में उत्कृष्ट प्रदर्शन करने वाले छात्रों का सम्मान।",
+    "संस्था के सदस्यों द्वारा आयोजित शैक्षणिक मार्गदर्शन सत्र।",
+    "बच्चों की सामान्य ज्ञान और तर्कशक्ति परीक्षा का दृश्य।",
+    "जन कल्याण संस्थान के कार्यक्रम में अभिभावकों की उपस्थिति।",
+    "छात्रों को प्रोत्साहित करते हुए संस्थान के पदाधिकारी।",
+    "सामाजिक कल्याण और बाल विकास से जुड़ी एक विशेष गतिविधि।",
+    "कार्यक्रम के दौरान बच्चों का उत्साह और सहभागिता।",
+    "शैक्षणिक सामग्री और पुरस्कार वितरण समारोह की झलक।",
+    "संस्थान के कार्यकर्ताओं और छात्रों का सामूहिक छायाचित्र।",
+    "जन कल्याण संस्थान की मंडल स्तरीय प्रतियोगिता का आधिकारिक पोस्टर।"
+  ];
+
+  function speakJksSlide(index) {
+    if (!isJksVoiceOn || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(jksVoiceNotes[index] || "जन कल्याण संस्थान कार्यक्रम की झलक।");
+    msg.lang = 'hi-IN';
+    msg.rate = 0.95;
+    window.speechSynthesis.speak(msg);
+  }
+
+  function toggleJksVoice() {
+    const btn = document.getElementById('aiVoiceBtn');
+    isJksVoiceOn = !isJksVoiceOn;
+    if (isJksVoiceOn) {
+      btn.innerHTML = "🔇 AI आवाज़ बंद करें";
+      btn.style.backgroundColor = "#dc2626";
+      speakJksSlide(jksIdx);
+    } else {
+      btn.innerHTML = "🔊 कार्यक्रम की झलकियां सुनें (AI वॉइस)";
+      btn.style.backgroundColor = "#1d4e89";
+      window.speechSynthesis.cancel();
+    }
+  }
+
   function moveJksSlide(step) {
     const track = document.getElementById('jksSlider');
     const total = track.children.length;
     jksIdx = (jksIdx + step + total) % total;
     track.style.transform = 'translateX(-' + (jksIdx * 100) + '%)';
+    speakJksSlide(jksIdx);
   }
-  setInterval(() => moveJksSlide(1), 3500);
-</script>
 
-    
+  // हर 5 सेकंड में स्लाइड बदलेगी ताकि AI को बोलने का पूरा समय मिले
+  setInterval(() => moveJksSlide(1), 5000);
+</script>
+  
 
     
   </div>
