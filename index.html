@@ -30,6 +30,62 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   <img src="IMG-20261108-WA0075.jpg" alt="जन कल्याण संस्थान" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
   <img src="IMG_20261108_133724.jpg" alt="जन कल्याण संस्थान" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
 </div>
+<!-- ऊपर की तीनों फोटो के नीचे AI डोनेशन अपील वॉइस -->
+<div style="text-align: center; margin: 0 auto 22px auto; padding: 0 15px;">
+  <button type="button" id="jksDonateVoiceBtn" onclick="toggleDonateVoice()" style="background: linear-gradient(135deg, #eab308, #ca8a04); color: #0f172a; border: none; padding: 11px 24px; border-radius: 30px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);">
+    🔊 संस्था का विशेष संदेश सुनें (AI वॉइस)
+  </button>
+</div>
+
+<script>
+  let isDonateVoiceOn = false;
+
+  function toggleDonateVoice() {
+    const btn = document.getElementById('jksDonateVoiceBtn');
+    if (!('speechSynthesis' in window)) {
+      alert("आपके ब्राउज़र में वॉइस सपोर्ट उपलब्ध नहीं है।");
+      return;
+    }
+
+    // यदि नीचे गैलरी वाली आवाज़ चल रही हो तो उसे बंद करें
+    if (typeof isJksVoiceOn !== 'undefined' && isJksVoiceOn) {
+      isJksVoiceOn = false;
+      const gBtn = document.getElementById('aiVoiceBtn');
+      if (gBtn) {
+        gBtn.innerHTML = "🔊 कार्यक्रम की झलकियां सुनें (AI वॉइस)";
+        gBtn.style.backgroundColor = "#1d4e89";
+      }
+    }
+
+    isDonateVoiceOn = !isDonateVoiceOn;
+    window.speechSynthesis.cancel();
+
+    if (isDonateVoiceOn) {
+      btn.innerHTML = "🔇 संदेश रोकें";
+      btn.style.background = "#dc2626";
+      btn.style.color = "#ffffff";
+
+      const donateMessage = "जन कल्याण संस्थान में आपका हार्दिक स्वागत है। हमारा उद्देश्य ग्रामीण और जरूरतमंद बच्चों को बेहतर शिक्षा, मार्गदर्शन और आगे बढ़ने का अवसर प्रदान करना है। आपका एक छोटा सा सहयोग और दान किसी बच्चे का भविष्य संवार सकता है। आइए, शिक्षा के इस महायज्ञ में अपना बहुमूल्य योगदान दें और समाज को सशक्त बनाएं। धन्यवाद।";
+
+      const utterance = new SpeechSynthesisUtterance(donateMessage);
+      utterance.lang = 'hi-IN';
+      utterance.rate = 0.92;
+
+      utterance.onend = function() {
+        isDonateVoiceOn = false;
+        btn.innerHTML = "🔊 संस्था का विशेष संदेश सुनें (AI वॉइस)";
+        btn.style.background = "linear-gradient(135deg, #eab308, #ca8a04)";
+        btn.style.color = "#0f172a";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      btn.innerHTML = "🔊 संस्था का विशेष संदेश सुनें (AI वॉइस)";
+      btn.style.background = "linear-gradient(135deg, #eab308, #ca8a04)";
+      btn.style.color = "#0f172a";
+    }
+  }
+</script>
 
  
     
