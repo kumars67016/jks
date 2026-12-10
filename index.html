@@ -610,51 +610,81 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     </div>
   </div>
 </section>
- <!-- कार्यक्रमों एवं गतिविधियों की फोटो गैलरी सेक्शन -->
+<!-- कार्यक्रमों एवं गतिविधियों की बोलने वाली फोटो गैलरी (AI Voice Gallery) -->
 <section class="soft" id="gallery">
   <div class="wrap" style="text-align: center;">
     <h2 class="title">हमारे कार्यक्रमों की झलकियां (Photo Gallery)</h2>
-    <p class="lead">जन कल्याण संस्थान द्वारा आयोजित परीक्षाओं, पुरस्कार वितरण एवं सामाजिक जागरूकता शिविरों की कुछ तस्वीरें</p>
+    <p class="lead">तस्वीर के नीचे दिए गए बटन को दबाकर AI आवाज़ में कार्यक्रम का विवरण सुनें</p>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 25px;">
-
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20261108_133724.jpg" alt="संस्था कार्यक्रम 1" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      
+      <!-- 1. दीपावली उपहार वितरण -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20261108_133724.jpg" alt="दीपावली उपहार वितरण" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('दीपावली के शुभ अवसर पर, जन कल्याण संस्थान के प्रबंधक द्वारा महिलाओं और युवतियों को नए वस्त्र एवं मिठाइयां भेंट की जा रही हैं, और सभी को दीपावली की हार्दिक शुभकामनाएं दी जा रही हैं।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG-20261108-WA0075.jpg" alt="संस्था कार्यक्रम 2" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 2. सह-प्रबंधक द्वारा उपहार वितरण -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG-20261108-WA0075.jpg" alt="सह-प्रबंधक द्वारा उपहार वितरण" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('इस तस्वीर में, जन कल्याण संस्थान की सह प्रबंधक द्वारा महिलाओं और बालिकाओं को स्नेहपूर्वक वस्त्र एवं मिठाइयां उपहार स्वरूप भेंट की जा रही हैं।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260602_162749.jpg" alt="संस्था कार्यक्रम 3" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 3. सर्टिफिकेट सम्मान समारोह -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260602_162749.jpg" alt="सर्टिफिकेट सम्मान समारोह" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('जन कल्याण संस्थान द्वारा आयोजित सम्मान समारोह में, मेधावी छात्राओं को प्रमाण पत्र देकर सम्मानित किया जा रहा है, ताकि वे शिक्षा के क्षेत्र में निरंतर आगे बढ़ सकें।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260405_133053.jpg" alt="संस्था कार्यक्रम 4" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 4. प्रतियोगी परीक्षा एवं मार्गदर्शन -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260405_133053.jpg" alt="प्रतियोगी परीक्षा एवं मार्गदर्शन" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('विद्यालय में प्रतियोगी परीक्षा के उपरांत बच्चों को जलपान कराया गया। इसके बाद अध्यापकों, संस्था प्रबंधक और कार्यकर्ताओं द्वारा बच्चों को उज्ज्वल भविष्य के लिए प्रोत्साहित किया जा रहा है।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260325_131624.jpg" alt="संस्था कार्यक्रम 5" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 5. महिला सशक्तिकरण सम्मान -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260325_131624.jpg" alt="महिला सशक्तिकरण सम्मान" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('महिला सशक्तिकरण के क्षेत्र में उत्कृष्ट और सराहनीय कार्य करने वाली महिलाओं को, जन कल्याण संस्थान द्वारा सम्मानित किया जा रहा है।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260313_144821.jpg" alt="संस्था कार्यक्रम 6" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 6. कार्यालय विशेष बैठक -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260313_144821.jpg" alt="कार्यालय विशेष बैठक" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('जन कल्याण संस्थान के कार्यालय पर, आगामी सामाजिक और शैक्षणिक योजनाओं को लेकर, सभी कार्यकर्ताओं और पदाधिकारियों की एक विशेष बैठक की जा रही है।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260126_130850.jpg" alt="गणतंत्र दिवस कार्यक्रम" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 7. प्राइमरी स्तर पुरस्कार वितरण -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260126_130850.jpg" alt="प्राइमरी स्तर पुरस्कार वितरण" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('प्राइमरी स्तर के निर्धन और मेधावी बच्चों की प्रतियोगी परीक्षा कराकर, उन्हें पुरस्कार देकर सम्मानित किया जा रहा है। इस अवसर पर विद्यालय के अध्यापक, कर्मचारी, तथा संस्थान के प्रबंधक श्री सुरेश कुमार जी एवं सभी सदस्य गण मौजूद रहकर बच्चों का उत्साहवर्धन कर रहे हैं।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
-      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 8px; overflow: hidden;">
-        <img src="IMG_20260116_141309.jpg" alt="संस्था कार्यक्रम 8" style="width: 100%; height: 190px; object-fit: cover; border-radius: 8px;">
+      <!-- 8. कार्यालय कार्यक्रम शुभारंभ -->
+      <div style="background: rgba(255,255,255,0.05); border: 1px solid #eab308; border-radius: 12px; padding: 10px; overflow: hidden;">
+        <img src="IMG_20260116_141309.jpg" alt="कार्यक्रम शुभारंभ" style="width: 100%; height: 230px; object-fit: cover; border-radius: 8px;">
+        <button type="button" onclick="speakPhoto('जन कल्याण संस्थान के कार्यालय पर, अतिथियों और पदाधिकारियों की गरिमामयी उपस्थिति में, फीता काटकर विशेष कार्यक्रम का शुभारंभ किया जा रहा है।')" style="margin-top: 10px; background: #eab308; color: #0f172a; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%;">🔊 AI आवाज़ में विवरण सुनें</button>
       </div>
 
     </div>
   </div>
 </section>
+    
+
+
+      
+  
+
 
 <script>
+ function speakPhoto(text) {
+  window.speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = 'hi-IN';
+  msg.rate = 0.92;
+  window.speechSynthesis.speak(msg);
+}
+
   function switchMemTab(tab) {
     document.getElementById('memApplyBox').style.display = tab === 'apply' ? 'block' : 'none';
     document.getElementById('memCertBox').style.display = tab === 'cert' ? 'block' : 'none';
