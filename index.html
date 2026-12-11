@@ -1288,7 +1288,38 @@ if (type === 'result') { out.innerHTML = `<div style="border:2px solid #12305a; 
   <hr style="border:0; border-top:1px solid #1e293b; max-width:400px; margin:15px auto;">
   <p style="margin:0; font-size:13px; color:#94a3b8;">© 2026 जन कल्याण संस्थान। सर्वाधिकार सुरक्षित।</p>
 </footer>
+<!-- Privacy Policy एवं नियम बटन और पॉप-अप -->
+<div style="text-align: center; padding: 15px; background: #0b1e39; border-top: 1px solid rgba(255,255,255,0.1);">
+  <button type="button" onclick="document.getElementById('privacyModal').style.display='flex'" style="background: transparent; border: 1px solid #eab308; color: #eab308; padding: 8px 18px; border-radius: 20px; font-size: 13px; cursor: pointer;">
+    🔒 गोपनीयता नीति (Privacy Policy) एवं रिफंड नियम
+  </button>
+</div>
 
+<!-- पॉप-अप विंडो -->
+<div id="privacyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center; padding: 15px;">
+  <div style="background: #ffffff; color: #1e293b; max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 25px; border-radius: 12px; position: relative; text-align: left; font-family: sans-serif;">
+    
+    <button type="button" onclick="document.getElementById('privacyModal').style.display='none'" style="position: sticky; top: 0; float: right; background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+      ✕ बंद करें
+    </button>
+
+    <h2 style="color: #12305a; margin-top: 0; border-bottom: 2px solid #eab308; padding-bottom: 8px;">🔒 गोपनीयता नीति (Privacy Policy) एवं नियम</h2>
+    <p style="font-size: 13px; color: #475569;"><strong>जन कल्याण संस्थान</strong> (पंजीकरण संख्या: BLR/01178/2025-26), रेहरा बाजार, बलरामपुर, उत्तर प्रदेश अपने सभी सदस्यों, दानदाताओं और प्रतिभागियों की व्यक्तिगत जानकारी की गोपनीयता का पूर्ण सम्मान करता है।</p>
+
+    <h4 style="color: #12305a; margin-bottom: 5px;">1. जानकारी का संग्रह (Information Collection)</h4>
+    <p style="font-size: 13px; line-height: 1.5; margin-top: 0;">वेबसाइट पर केवल वही आवश्यक जानकारी ली जाती है जो आप स्वेच्छा से भरते हैं—जैसे प्रतियोगिता आवेदन हेतु विद्यार्थी का विवरण, और सदस्यता या सहयोग हेतु नाम, पता, मोबाइल नंबर एवं भुगतान संदर्भ संख्या (UTR)।</p>
+
+    <h4 style="color: #12305a; margin-bottom: 5px;">2. डेटा सुरक्षा एवं उपयोग (Data Security)</h4>
+    <p style="font-size: 13px; line-height: 1.5; margin-top: 0;">आपकी जानकारी का उपयोग केवल एडमिट कार्ड, परिणाम, सदस्यता प्रमाण पत्र और डोनेशन रसीद जारी करने के लिए किया जाता है। संस्था किसी भी व्यक्ति या विद्यार्थी का डेटा किसी बाहरी कंपनी या तीसरे पक्ष (Third Party) को न तो बेचती है और न ही साझा करती है।</p>
+
+    <h4 style="color: #12305a; margin-bottom: 5px;">3. आर्थिक सहयोग एवं रिफंड नीति (Donation & Refund Policy)</h4>
+    <p style="font-size: 13px; line-height: 1.5; margin-top: 0;">संस्था को दिया जाने वाला आर्थिक सहयोग पूरी तरह से स्वैच्छिक (Voluntary) है, जिसका उपयोग निर्धन बच्चों की शिक्षा और समाज कल्याण में किया जाता है। एक बार दी गई सहयोग राशि या सदस्यता शुल्क सामान्य परिस्थितियों में वापस (Refund) नहीं की जाएगी। तकनीकी त्रुटि से दो बार भुगतान होने पर 7 कार्यदिवसों के भीतर रसीद के साथ संपर्क करें।</p>
+
+    <h4 style="color: #12305a; margin-bottom: 5px;">4. संपर्क सूत्र (Contact)</h4>
+    <p style="font-size: 13px; line-height: 1.5; margin-top: 0;"><strong>प्रबंधक:</strong> सुरेश कुमार | <strong>मोबाइल / WhatsApp:</strong> +91 8726999460<br><strong>पता:</strong> जन कल्याण संस्थान, रेहरा बाजार, जनपद - बलरामपुर, उत्तर प्रदेश</p>
+  </div>
+</div>
+ 
 </body>
 </html>
 
