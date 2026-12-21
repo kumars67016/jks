@@ -599,7 +599,7 @@ function generateReceipt() {
   <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
     <p style="color: #f8fafc; font-size: 13px; font-weight: bold; margin: 0 0 6px;">🙏 हमारे प्रमुख सहयोगी (Recent Supporters)</p>
     <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-      • श्री अन्नान (₹5,100) &nbsp;|&nbsp; • श्रीमती सुनीता देवी (₹501) &nbsp;|&nbsp; • श्री श्याम नारायण वर्मा (₹5,100)
+      • श्री अन्नान (₹5,100) &nbsp;|&nbsp; • सुश्री अंजली (₹501) &nbsp;|&nbsp; • श्री श्याम नारायण वर्मा (₹5,100)
     </p>
   </div>
 </div>
@@ -1388,7 +1388,46 @@ if (type === 'result') { out.innerHTML = `<div style="border:2px solid #12305a; 
     <p style="font-size: 13px; line-height: 1.5; margin-top: 0;"><strong>प्रबंधक:</strong> सुरेश कुमार | <strong>मोबाइल / WhatsApp:</strong> +91 8726999460<br><strong>पता:</strong> जन कल्याण संस्थान, रेहरा बाजार, जनपद - बलरामपुर, उत्तर प्रदेश</p>
   </div>
 </div>
- 
+ <script>
+  
+  let currentNewJksBtn = null;
+
+  function toggleNewJksVoice(textElementId, btnElement) {
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      if (currentNewJksBtn === btnElement) {
+        btnElement.innerHTML = btnElement.getAttribute('data-original-text');
+        currentNewJksBtn = null;
+        return;
+      }
+      if (currentNewJksBtn) {
+        currentNewJksBtn.innerHTML = currentNewJksBtn.getAttribute('data-original-text');
+      }
+    }
+
+    if (!btnElement.getAttribute('data-original-text')) {
+      btnElement.setAttribute('data-original-text', btnElement.innerHTML);
+    }
+
+    const textToSpeak = document.getElementById(textElementId).innerText;
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.95;
+
+    btnElement.innerHTML = '⏹️ आवाज़ रोकें';
+    currentNewJksBtn = btnElement;
+
+    utterance.onend = function () {
+      btnElement.innerHTML = btnElement.getAttribute('data-original-text');
+      currentNewJksBtn = null;
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+</script>
+
+  
+
 </body>
 </html>
 
