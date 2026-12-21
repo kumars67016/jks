@@ -995,10 +995,77 @@ function generateReceipt() {
     return 'JKS-' + clean + '-' + (1000 + sum);
   }
 
-  function submitMembership(e) {
+    function submitMembership(e) {
     e.preventDefault();
-    const name = document.getElementById('memName').value.trim();
-  }</script>
+    const name = document.getElementById('memName') ? document.getElementById('memName').value.trim() : '';
+    const father = document.getElementById('memFather') ? document.getElementById('memFather').value.trim() : '';
+    const typeEl = document.getElementById('memType');
+    const memType = typeEl ? typeEl.options[typeEl.selectedIndex].text : 'सक्रिय सदस्य';
+    const utr = document.getElementById('memUtr') ? document.getElementById('memUtr').value.trim() : '';
+
+    if (!name || !father || !utr) {
+      alert("कृपया सदस्यता फॉर्म की सभी आवश्यक जानकारी भरें।");
+      return;
+    }
+
+    const memId = 'JKS-MEM-' + Math.floor(100000 + Math.random() * 900000);
+    const todayDate = new Date().toLocaleDateString('hi-IN');
+
+    if (document.getElementById('outMemName')) document.getElementById('outMemName').innerText = name;
+    if (document.getElementById('outMemFather')) document.getElementById('outMemFather').innerText = father;
+    if (document.getElementById('outMemId')) document.getElementById('outMemId').innerText = memId;
+    if (document.getElementById('outMemDate')) document.getElementById('outMemDate').innerText = todayDate;
+
+    const certBox = document.getElementById('certResultBox');
+    if (certBox) {
+      certBox.style.display = 'block';
+
+      let welcomeBox = document.getElementById('jksAutoWelcomeBox');
+      if (!welcomeBox) {
+        welcomeBox = document.createElement('div');
+        welcomeBox.id = 'jksAutoWelcomeBox';
+        certBox.parentNode.insertBefore(welcomeBox, certBox);
+      }
+
+      const waWelcomeMsg = encodeURIComponent(
+        `🎉 *जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर)*\n\n` +
+        `आदरणीय *${name}* जी,\n` +
+        `*जन कल्याण संस्थान परिवार* में *${memType}* के रूप में जुड़ने पर आपका हार्दिक स्वागत एवं अभिनंदन है! 🙏✨\n\n` +
+        `🆔 *सदस्यता क्रमांक:* ${memId}\n` +
+        `🔢 *UTR / ट्रांजेक्शन ID:* ${utr}\n` +
+        `📅 *तिथि:* ${todayDate}\n\n` +
+        `_आपके सहयोग और नेतृत्व से समाज सेवा का यह अभियान और सशक्त होगा।_\n` 
+        
+      );
+
+      welcomeBox.innerHTML = `
+        <div style="background: linear-gradient(145deg, #1a1d24, #111318); border: 2px solid #f3c623; border-radius: 14px; padding: 20px; margin: 20px auto; max-width: 550px; text-align: center; color: #fff; box-shadow: 0 6px 20px rgba(243, 198, 35, 0.25);">
+          <div style="font-size: 36px; margin-bottom: 8px;">🎊🙏</div>
+          <h3 style="color: #f3c623; margin: 0 0 8px 0;">हार्दिक स्वागत एवं अभिनंदन, ${name} जी!</h3>
+          <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">
+            <strong>जन कल्याण संस्थान</strong> में <strong style="color: #f3c623;">${memType}</strong> बनने के लिए हम आपका स्वागत करते हैं। आपका आधिकारिक सदस्यता प्रमाण पत्र नीचे तैयार हो गया है।
+          </p>
+          <a href="https://wa.me/?text=${waWelcomeMsg}" target="_blank" style="display: inline-block; background: #25D366; color: #000; font-weight: bold; padding: 10px 18px; border-radius: 25px; text-decoration: none; font-size: 14px; box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);">
+            📲 अपने WhatsApp पर स्वागत संदेश सेव करें
+          </a>
+        </div>
+      `;
+
+      welcomeBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const welcomeSpeech = new SpeechSynthesisUtterance(
+        `जन कल्याण संस्थान परिवार में आपका हार्दिक स्वागत है, आदरणीय ${name} जी। आपका सदस्यता प्रमाण पत्र नीचे तैयार हो गया है।`
+      );
+      welcomeSpeech.lang = 'hi-IN';
+      welcomeSpeech.rate = 0.95;
+      window.speechSynthesis.speak(welcomeSpeech);
+    }
+  }
+</script>
+
 <section id="contact"><div class="wrap"><h2 class="title">संपर्क करें</h2><p class="lead">संस्था एवं प्रतियोगिता से संबंधित जानकारी</p><div class="contactGrid"><div class="contact"><h3>संस्था का पता</h3><p>जन कल्याण संस्थान<br>रेहरा बाजार, बलरामपुर<br>उत्तर प्रदेश, भारत</p></div><div class="contact"><h3>प्रबंधक एवं संपर्क</h3><p>प्रबंधक: सुरेश कुमार</p><p>फोन / WhatsApp: <a href="tel:+918726999460">8726 999 460</a></p><p><a href="https://wa.me" target="_blank" rel="noopener">WhatsApp पर संपर्क करें</a></p></div></div></div></section>
 </main>
 
