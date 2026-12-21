@@ -757,7 +757,19 @@ function generateReceipt() {
 
   window.speechSynthesis.onvoiceschanged = () => {
     window.speechSynthesis.getVoices();
-  };
+  };  let currentLeaderAudio = null;
+
+  function playLeaderAudio(fileName) {
+    if (currentLeaderAudio) {
+      currentLeaderAudio.pause();
+      currentLeaderAudio.currentTime = 0;
+    }
+    currentLeaderAudio = new Audio(fileName);
+    currentLeaderAudio.play().catch(error => {
+      alert("ऑडियो चलाने में समस्या: " + fileName + " नहीं मिली या ब्राउज़र ने रोका।");
+    });
+  }
+
 </script>
 
 
