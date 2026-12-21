@@ -729,51 +729,23 @@ function generateReceipt() {
   </p>
 
 </div>
-
-<script>
+    <script> 
   function speakMemberMessage() {
     window.speechSynthesis.cancel();
-    const text = "जन कल्याण ही हमारा संकल्प है। समाज के हर वर्ग के उत्थान और सेवा के लिए हमारी पूरी टीम सदैव तत्पर और समर्पित है।";
+    const text = "जन कल्याण ही हमारा संकल्प है। समाज के हर वर्ग के उत्थान के लिए हमारे समस्त कार्यकारिणी व सक्रिय सदस्य गण सदैव समर्पित हैं।";
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = 'hi-IN';
-
-    const voices = window.speechSynthesis.getVoices();
-    const maleVoice = voices.find(v => 
-      (v.lang.includes('hi') || v.lang.includes('IN')) && 
-      (v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('hemant') || v.name.toLowerCase().includes('madhur') || v.name.toLowerCase().includes('ravi'))
-    );
-
-    if (maleVoice) {
-      speech.voice = maleVoice;
-    } else {
-      speech.pitch = 0.8; 
-    }
-
     speech.rate = 0.95;
+    speech.pitch = 0.9;
     window.speechSynthesis.speak(speech);
   }
 
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
-  
   function speakLeaderMessage(messageText) {
     window.speechSynthesis.cancel();
     const speech = new SpeechSynthesisUtterance(messageText);
     speech.lang = 'hi-IN';
-
-    const voices = window.speechSynthesis.getVoices();
-    const maleVoice = voices.find(v =>
-      (v.lang.includes('hi') || v.lang.includes('IN')) &&
-      v.name.toLowerCase().includes('male')
-    );
-
-    if (maleVoice) {
-      speech.voice = maleVoice;
-    } else {
-      speech.pitch = 0.85;
-    }
-
     speech.rate = 0.95;
+    speech.pitch = 0.9;
     window.speechSynthesis.speak(speech);
   }
 
