@@ -663,6 +663,50 @@ function generateReceipt() {
   document.getElementById('recNo').innerText = "JKS-" + Math.floor(1000 + Math.random() * 9000);
   
   document.getElementById('receiptBox').style.display = 'block';
+       // तुरंत आधिकारिक धन्यवाद कार्ड दिखाएं और बोलकर धन्यवाद दें
+      let thankBox = document.getElementById('jksAutoThankYouBox');
+      if (!thankBox) {
+        thankBox = document.createElement('div');
+        thankBox.id = 'jksAutoThankYouBox';
+        document.getElementById('receiptBox').parentNode.insertBefore(thankBox, document.getElementById('receiptBox'));
+      }
+      const rNo = document.getElementById('recNo').innerText;
+      const waMsg = encodeURIComponent(
+        `🙏 *जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर)*\n\n` +
+        `आदरणीय *${name}* जी,\n` +
+        `समाज सेवा और बच्चों की शिक्षा के लिए *₹${amt}* का अमूल्य सहयोग करने हेतु हृदय से आभार एवं धन्यवाद! ❤️\n\n` +
+        `📄 *रसीद क्रमांक:* ${rNo}\n` +
+        `🔢 *UTR / ट्रांजेक्शन ID:* ${utr}\n` +
+        `✅ *स्थिति:* सहयोग प्राप्त\n\n` +
+        `_आपका यह योगदान किसी बच्चे का भविष्य संवारने में मील का पत्थर साबित होगा।_\n` 
+               
+
+      );
+
+      thankBox.innerHTML = `
+        <div style="background: linear-gradient(145deg, #1a1d24, #111318); border: 2px solid #f3c623; border-radius: 14px; padding: 20px; margin: 20px auto; max-width: 500px; text-align: center; color: #fff; box-shadow: 0 6px 20px rgba(243, 198, 35, 0.25);">
+          <div style="font-size: 36px; margin-bottom: 8px;">🙏✨</div>
+          <h3 style="color: #f3c623; margin: 0 0 8px 0;">हृदय से आभार एवं धन्यवाद, ${name} जी!</h3>
+          <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">
+            <strong>जन कल्याण संस्थान</strong> के शिक्षा एवं समाज कल्याण अभियान में <strong style="color: #f3c623;">₹${amt}</strong> का सहयोग देने के लिए हम आपके आभारी हैं। आपकी आधिकारिक रसीद नीचे तैयार हो गई है।
+          </p>
+          <a href="https://wa.me/?text=${waMsg}" target="_blank" style="display: inline-block; background: #25D366; color: #000; font-weight: bold; padding: 10px 18px; border-radius: 25px; text-decoration: none; font-size: 14px; box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);">
+            📲 अपने WhatsApp पर धन्यवाद रसीद सेव करें
+          </a>
+        </div>
+      `;
+
+      // बोलकर दानदाता का नाम लेकर धन्यवाद दें
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const thankSpeech = new SpeechSynthesisUtterance(
+          `आदरणीय ${name} जी, जन कल्याण संस्थान में ${amt} रुपये का सहयोग करने के लिए आपका हृदय से धन्यवाद। आपकी रसीद तैयार हो गई है।`
+        );
+        thankSpeech.lang = 'hi-IN';
+        thankSpeech.rate = 0.95;
+        window.speechSynthesis.speak(thankSpeech);
+      }
+
 }
 </script>
 
