@@ -755,6 +755,14 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     <p style="font-size: 13px; margin: 6px 0;"><strong>UPI / UTR संदर्भ संख्या:</strong> <span id="recUtr"></span></p>
     <div style="text-align: right; margin-top: 25px;">
       <img src="sign.png" alt="Signature" style="height: 35px;"><br>
+       </div>
+  <div style="text-align: center; margin-top: 15px;">
+    <button type="button" onclick="downloadReceiptImage()" style="background: #1e3a8a; color: #ffffff; font-weight: bold; padding: 10px 22px; border: 2px solid #eab308; border-radius: 8px; cursor: pointer; font-size: 14px;">
+      📥 रसीद डाउनलोड करें (PNG)
+    </button>
+  </div>
+</div>
+
       <script>
   const ocrLib = document.createElement('script');
   ocrLib.src = 'https://unpkg.com' + '/tesseract.js@5/dist/tesseract.min.js';
@@ -859,6 +867,7 @@ if (!thankBox) {
   thankBox.style.marginTop = "20px";
   document.getElementById('receiptBox').after(thankBox);
 }
+  localStorage.setItem('jksLastReceiptHTML', document.getElementById('receiptBox').innerHTML);
 
 const rNo = document.getElementById('recNo').innerText;
 const rDate = document.getElementById('recDate').innerText;
@@ -1125,8 +1134,43 @@ function downloadJksThankYouCard(donorName) {
   const cleanName = donorName.replace(/\s+/g, '_');
   link.download = `JanKalyan_Certificate_${cleanName}.png`;
   link.href = canvas.toDataURL("image/png");
+ 
   link.click();
 }
+// 1. रसीद को PNG इमेज के रूप में डाउनलोड करने का फंक्शन
+function downloadReceiptImage() {
+  const box = document.getElementById('receiptBox');
+  if (!box) return;
+  const runCapture = () => {
+    html2canvas(box, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'JKS-Donation-Receipt.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  };
+  if (window.html2canvas) {
+    runCapture();
+  } else {
+    const script = document.createElement('script');
+                script.src = 'https://unpkg.com' + '/html2canvas@1.4.1/dist/html2canvas.min.js';
+
+
+
+    script.onload = runCapture;
+    document.head.appendChild(script);
+  }
+}
+
+// 2. पेज रिफ्रेश होने पर भी आखिरी रसीद सुरक्षित रखना
+window.addEventListener('DOMContentLoaded', () => {
+  const savedReceipt = localStorage.getItem('jksLastReceiptHTML');
+  const box = document.getElementById('receiptBox');
+  if (savedReceipt && box) {
+    box.innerHTML = savedReceipt;
+    box.style.display = 'block';
+  }
+});
 
  
 
