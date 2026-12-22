@@ -735,15 +735,10 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
       return;
     }
 
-  const name = document.getElementById('donorName').value.trim();
-  const addr = document.getElementById('donorAddress').value.trim();
-  const amt = document.getElementById('donationAmount').value.trim();
-  const utr = document.getElementById('utrNumber').value.trim();
 
-  if(!name || !addr || !amt || !utr) {
-    alert("कृपया रसीद बनाने के लिए सभी आवश्यक जानकारी भरें!");
-    return;
-  }
+
+
+
 
   document.getElementById('recName').innerText = name;
   document.getElementById('recAddr').innerText = addr;
