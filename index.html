@@ -748,51 +748,287 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   document.getElementById('recNo').innerText = "JKS-" + Math.floor(1000 + Math.random() * 9000);
   
   document.getElementById('receiptBox').style.display = 'block';
-       // तुरंत आधिकारिक धन्यवाद कार्ड दिखाएं और बोलकर धन्यवाद दें
-      let thankBox = document.getElementById('jksAutoThankYouBox');
-      if (!thankBox) {
-        thankBox = document.createElement('div');
-        thankBox.id = 'jksAutoThankYouBox';
-        document.getElementById('receiptBox').parentNode.insertBefore(thankBox, document.getElementById('receiptBox'));
-      }
-      const rNo = document.getElementById('recNo').innerText;
-      const waMsg = encodeURIComponent(
-        `🙏 *जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर)*\n\n` +
-        `आदरणीय *${name}* जी,\n` +
-        `समाज सेवा और बच्चों की शिक्षा के लिए *₹${amt}* का अमूल्य सहयोग करने हेतु हृदय से आभार एवं धन्यवाद! ❤️\n\n` +
-        `📄 *रसीद क्रमांक:* ${rNo}\n` +
-        `🔢 *UTR / ट्रांजेक्शन ID:* ${utr}\n` +
-        `✅ *स्थिति:* सहयोग प्राप्त\n\n` +
-        `_आपका यह योगदान किसी बच्चे का भविष्य संवारने में मील का पत्थर साबित होगा।_\n` 
-               
-
-      );
-
-      thankBox.innerHTML = `
-        <div style="background: linear-gradient(145deg, #1a1d24, #111318); border: 2px solid #f3c623; border-radius: 14px; padding: 20px; margin: 20px auto; max-width: 500px; text-align: center; color: #fff; box-shadow: 0 6px 20px rgba(243, 198, 35, 0.25);">
-          <div style="font-size: 36px; margin-bottom: 8px;">🙏✨</div>
-          <h3 style="color: #f3c623; margin: 0 0 8px 0;">हृदय से आभार एवं धन्यवाद, ${name} जी!</h3>
-          <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0;">
-            <strong>जन कल्याण संस्थान</strong> के शिक्षा एवं समाज कल्याण अभियान में <strong style="color: #f3c623;">₹${amt}</strong> का सहयोग देने के लिए हम आपके आभारी हैं। आपकी आधिकारिक रसीद नीचे तैयार हो गई है।
-          </p>
-          <a href="https://wa.me/?text=${waMsg}" target="_blank" style="display: inline-block; background: #25D366; color: #000; font-weight: bold; padding: 10px 18px; border-radius: 25px; text-decoration: none; font-size: 14px; box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);">
-            📲 अपने WhatsApp पर धन्यवाद रसीद सेव करें
-          </a>
-        </div>
-      `;
-
-      // बोलकर दानदाता का नाम लेकर धन्यवाद दें
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const thankSpeech = new SpeechSynthesisUtterance(
-          `आदरणीय ${name} जी, जन कल्याण संस्थान में ${amt} रुपये का सहयोग करने के लिए आपका हृदय से धन्यवाद। आपकी रसीद तैयार हो गई है।`
-        );
-        thankSpeech.lang = 'hi-IN';
-        thankSpeech.rate = 0.95;
-        window.speechSynthesis.speak(thankSpeech);
-      }
-
+       
+// तुरंत आधिकारिक डोनर प्रशस्ति पत्र (Certificate) दिखाएं
+let thankBox = document.getElementById('jksAutoThankYouBox');
+if (!thankBox) {
+  thankBox = document.createElement('div');
+  thankBox.id = 'jksAutoThankYouBox';
+  thankBox.style.marginTop = "20px";
+  document.getElementById('receiptBox').after(thankBox);
 }
+
+const rNo = document.getElementById('recNo').innerText;
+const rDate = document.getElementById('recDate').innerText;
+
+const waMsg = encodeURIComponent(
+  `🙏 *जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर)*\n\n` +
+  `आदरणीय *${name}* जी,\n` +
+  `समाज सेवा और बच्चों की शिक्षा के लिए *₹${amt}* के सहयोग हेतु हार्दिक आभार।\n\n` +
+  `📄 *रसीद क्रमांक:* ${rNo}\n` +
+  `🔢 *UTR / ट्रांजेक्शन ID:* ${utr}\n` +
+  `✅ *स्थिति:* सहयोग प्राप्त\n\n` +
+  `_आपका यह योगदान किसी बच्चे का भविष्य संवारने में मदद करेगा।_`
+);
+
+thankBox.innerHTML = `
+  <div style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 2px solid #eab308; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
+    <h3 style="color: #f3c623; margin: 0 0 6px 0;">🏆 आपका सम्मान प्रशस्ति पत्र तैयार है!</h3>
+    <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 15px;">इसे डाउनलोड करें और WhatsApp स्टेटस या सोशल मीडिया पर गर्व से शेयर करें:</p>
+    
+    <!-- कैनवास जहाँ कलरफुल प्रशस्ति पत्र बनेगा -->
+    <canvas id="jksDonorCardCanvas" width="1200" height="900" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.6); margin-bottom: 15px;"></canvas>
+    
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button type="button" onclick="downloadJksThankYouCard('${name}')" style="background: linear-gradient(90deg, #eab308, #f59e0b); color: #0f172a; font-weight: bold; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 15px;">
+        ⬇️ प्रशस्ति पत्र डाउनलोड करें (HD Image)
+      </button>
+      
+      <a href="https://wa.me/?text=${waMsg}" target="_blank" style="background: #25D366; color: #fff; text-decoration: none; font-weight: bold; padding: 12px; border-radius: 8px; font-size: 15px; display: block;">
+        📲 अपने WhatsApp पर रसीद विवरण सेव करें
+      </a>
+    </div>
+  </div>
+`;
+
+// प्रशस्ति पत्र बनाने का फंक्शन कॉल करें
+renderJksCertificate(name, rNo, rDate);
+
+// बोलकर दानदाता का नाम लेकर धन्यवाद दें
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.cancel();
+  const thankSpeech = new SpeechSynthesisUtterance(
+    `आदरणीय ${name} जी, जन कल्याण संस्थान में सहयोग के लिए आपका हृदय से धन्यवाद। आपका प्रशस्ति पत्र तैयार है।`
+  );
+  thankSpeech.lang = 'hi-IN';
+  thankSpeech.rate = 0.95;
+  window.speechSynthesis.speak(thankSpeech);
+}
+
+} // <--- यह आपके generateReceipt() फंक्शन का बंद होने वाला ब्रैकेट है
+
+// कलरफुल डोनर प्रशस्ति पत्र (Certificate) बनाने का फंक्शन
+function renderJksCertificate(donorName, receiptNo, receiptDate) {
+  const canvas = document.getElementById('jksDonorCardCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const photoInput = document.getElementById('donorProfilePhoto');
+
+  // 1. शाही क्रीम और हल्का सुनहरा ग्रेडिएंट बैकग्राउंड
+  const bgGrad = ctx.createLinearGradient(0, 0, 1200, 900);
+  bgGrad.addColorStop(0, "#fffbeb");
+  bgGrad.addColorStop(0.5, "#ffffff");
+  bgGrad.addColorStop(1, "#fef3c7");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1200, 900);
+
+  // 2. बाहरी नेवी ब्लू और सुनहरी डबल बॉर्डर
+  ctx.strokeStyle = "#1e3a8a";
+  ctx.lineWidth = 18;
+  ctx.strokeRect(25, 25, 1150, 850);
+
+  ctx.strokeStyle = "#d97706";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(46, 46, 1108, 808);
+
+  // 3. चारों कोनों पर रंगीन सजावटी त्रिकोण
+  const drawCorner = (x, y, dx, dy) => {
+    ctx.fillStyle = "#1e3a8a";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx * 90, y);
+    ctx.lineTo(x, y + dy * 90);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#eab308";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx * 55, y);
+    ctx.lineTo(x, y + dy * 55);
+    ctx.closePath();
+    ctx.fill();
+  };
+  drawCorner(25, 25, 1, 1);
+  drawCorner(1175, 25, -1, 1);
+  drawCorner(25, 875, 1, -1);
+  drawCorner(1175, 875, -1, -1);
+
+  // 4. ऊपर संस्था का नाम
+  ctx.fillStyle = "#1e3a8a";
+  ctx.font = "bold 52px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("जन कल्याण संस्थान", 600, 125);
+
+  ctx.fillStyle = "#b45309";
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText("रेहरा बाजार, बलरामपुर (उ.प्र.)  |  पंजीकरण संख्या: BLR/01178/2025-26", 600, 165);
+
+  // 5. रंगीन रिबन बैज: "प्रशस्ति पत्र"
+  const ribbonGrad = ctx.createLinearGradient(350, 190, 850, 250);
+  ribbonGrad.addColorStop(0, "#1e3a8a");
+  ribbonGrad.addColorStop(0.5, "#2563eb");
+  ribbonGrad.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = ribbonGrad;
+  ctx.beginPath();
+  ctx.roundRect(360, 192, 480, 58, 30);
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#eab308";
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 32px sans-serif";
+  ctx.fillText("✨ सम्मान प्रशस्ति पत्र ✨", 600, 231);
+
+  // 6. क्रमांक और तारीख
+  ctx.fillStyle = "#334155";
+  ctx.font = "bold 22px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("प्रमाण पत्र सं.: " + receiptNo, 95, 295);
+
+  ctx.textAlign = "right";
+  ctx.fillText("दिनांक: " + receiptDate, 1105, 295);
+
+  // बाकी टेक्स्ट और हस्ताक्षर लिखने का फंक्शन
+  const drawCertificateContent = () => {
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "28px sans-serif";
+    ctx.fillText("यह सम्मान पत्र", 710, 365);
+
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText("श्री / श्रीमती " + donorName + " जी", 710, 425);
+
+    ctx.strokeStyle = "#eab308";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(430, 442);
+    ctx.lineTo(990, 442);
+    ctx.stroke();
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "27px sans-serif";
+    ctx.fillText("को ग्रामीण क्षेत्र के ज़रूरतमंद बच्चों की शिक्षा एवं", 710, 495);
+    ctx.fillText("निःशुल्क स्वास्थ्य सेवा में उदारतापूर्वक आर्थिक सहयोग", 710, 538);
+    ctx.fillText("प्रदान करने हेतु ससम्मान भेंट किया जाता है।", 710, 581);
+
+    ctx.fillStyle = "#1e3a8a";
+    ctx.font = "italic bold 25px sans-serif";
+    ctx.fillText('"मानव सेवा ही सबसे बड़ा धर्म है — हम आपके उज्ज्वल भविष्य की कामना करते हैं।"', 600, 685);
+
+    // नीचे बाईं तरफ: संस्था की मुहर
+    ctx.beginPath();
+    ctx.arc(230, 775, 48, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(30, 58, 138, 0.1)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#1e3a8a";
+    ctx.stroke();
+
+    ctx.fillStyle = "#1e3a8a";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText("जन कल्याण", 230, 770);
+    ctx.fillText("संस्थान (रजि.)", 230, 792);
+
+    // नीचे दाईं तरफ: अधिकृत हस्ताक्षर
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(850, 780);
+    ctx.lineTo(1090, 780);
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("अध्यक्ष / सचिव", 970, 810);
+    ctx.fillStyle = "#b45309";
+    ctx.font = "19px sans-serif";
+    ctx.fillText("जन कल्याण संस्थान", 970, 836);
+  };
+
+  // 7. बाईं तरफ डोनर की फ़ोटो या गोल्ड मेडल बैज
+  const cx = 225, cy = 465, r = 115;
+
+  if (photoInput && photoInput.files && photoInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+        ctx.closePath();
+        ctx.clip();
+
+        const aspect = img.width / img.height;
+        let dw = r * 2, dh = r * 2;
+        if (aspect > 1) dw = dh * aspect;
+        else dh = dw / aspect;
+
+        ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "#eab308";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 7, 0, Math.PI * 2, true);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.stroke();
+
+        drawCertificateContent();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(photoInput.files[0]);
+  } else {
+    const medalGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, r);
+    medalGrad.addColorStop(0, "#fef08a");
+    medalGrad.addColorStop(0.7, "#eab308");
+    medalGrad.addColorStop(1, "#b45309");
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = medalGrad;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#1e3a8a";
+    ctx.stroke();
+
+    ctx.fillStyle = "#1e3a8a";
+    ctx.font = "85px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🏆", cx, cy + 25);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("सम्मानित सहयोगी", cx, cy + 68);
+
+    drawCertificateContent();
+  }
+}
+
+function downloadJksThankYouCard(donorName) {
+  const canvas = document.getElementById('jksDonorCardCanvas');
+  const link = document.createElement('a');
+  const cleanName = donorName.replace(/\s+/g, '_');
+  link.download = `JanKalyan_Certificate_${cleanName}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+ 
+
+      
+
+
 </script>
 
  <!-- संस्था विश्वास एवं सहयोगी सम्मान सूची -->
