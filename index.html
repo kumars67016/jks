@@ -723,6 +723,12 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
             स्क्रीनशॉट में लिखा UTR नंबर और आपका टाइप किया UTR स्वतः जांचा जाएगा।
           </small>
         </div>
+<div style="margin: 10px 0; text-align: left;">
+  <label style="color: #f3c623; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">
+    🖼️ अपनी फोटो लगाएं (वैकल्पिक - प्रशस्ति पत्र के लिए):
+  </label>
+  <input type="file" id="donorProfilePhoto" accept="image/*" style="width: 100%; color: #cbd5e1; font-size: 13px;">
+</div>
 
   <button type="button" onclick="generateReceipt()" class="btn" style="width: 100%; margin-top: 10px; background: #16a34a; color: #fff; font-weight: bold;">
     रसीद तैयार करें ➔
@@ -1047,7 +1053,6 @@ function renderJksCertificate(donorName, receiptNo, receiptDate) {
 
   // 7. बाईं तरफ डोनर की फ़ोटो या गोल्ड मेडल बैज
   const cx = 225, cy = 465, r = 115;
-
   if (photoInput && photoInput.files && photoInput.files[0]) {
     const reader = new FileReader();
     reader.onload = function(e) {
@@ -1062,6 +1067,9 @@ function renderJksCertificate(donorName, receiptNo, receiptDate) {
         const aspect = img.width / img.height;
         let dw = r * 2, dh = r * 2;
         if (aspect > 1) dw = dh * aspect;
+
+  
+
         else dh = dw / aspect;
 
         ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
@@ -1128,22 +1136,22 @@ function downloadJksThankYouCard(donorName) {
 </script>
 
  <!-- संस्था विश्वास एवं सहयोगी सम्मान सूची -->
-<div style="max-width: 550px; margin: 20px auto 0; background: rgba(255,255,255,0.04); border: 1px dashed #eab308; border-radius: 12px; padding: 15px; text-align: center;">
-  <p style="color: #eab308; font-weight: bold; font-size: 14px; margin: 0 0 8px;">✅ पंजीकृत एवं पारदर्शी सामाजिक संस्था</p>
-  <p style="color: #cbd5e1; font-size: 13px; margin: 0 0 12px;">
-          पंजीकरण संख्या: <strong>BLR/01178/2025-26</strong> &nbsp;|&nbsp; PAN: <strong>AANAJ6028R</strong> &nbsp;|&nbsp; CSR-1: <strong>CSR00106080</strong><br>
-      80G संख्या: <strong>AANAJ6028RF20251</strong> &nbsp;|&nbsp; 12A संख्या: <strong>AANAJ6028RE20251</strong> &nbsp;|&nbsp; स्थान: रेहरा बाज़ार, उ.प्र.
-
+<div style="max-width: 550px; margin: 20px auto; background: #16181d; border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 12px; padding: 15px; text-align: center;">
+  <p style="color: #eab308; font-weight: bold; font-size: 15px; margin: 0 0 8px;">✅ पंजीकृत एवं पारदर्शी सामाजिक संस्था</p>
+  <p style="color: #e2e8f0; font-size: 13px; line-height: 1.6; margin: 0 0 12px;">
+    पंजीकरण संख्या: <strong style="color: #ffffff;">BLR/01178/2025-26</strong> | PAN: <strong style="color: #ffffff;">AANAJ6028R</strong> | CSR-1: <strong style="color: #ffffff;">CSR00106080</strong><br>
+    80G संख्या: <strong style="color: #ffffff;">AANAJ6028RF20251</strong> | 12A संख्या: <strong style="color: #ffffff;">AANAJ6028RE20251</strong> | स्थान: रेहरा बाज़ार, उ.प्र.
   </p>
-  
-  <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
-    <p style="color: #f8fafc; font-size: 13px; font-weight: bold; margin: 0 0 6px;">🙏 हमारे प्रमुख सहयोगी (Recent Supporters)</p>
-    <p style="color: #94a3b8; font-size: 12px; margin: 0;">
+
+  <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 10px;">
+    <p style="color: #f8fafc; font-weight: bold; font-size: 13px; margin: 0 0 6px;">🙏 हमारे प्रमुख सहयोगी (Recent Supporters)</p>
+    <p style="color: #cbd5e1; font-size: 12px; margin: 0;">
       • श्री अन्नान (₹5,100) &nbsp;|&nbsp; • सुश्री अंजली (₹501) &nbsp;|&nbsp; • श्री श्याम नारायण वर्मा (₹5,100)
     </p>
   </div>
 </div>
 
+  
 </section>
  <!-- वार्षिक कार्य एवं मीडिया कवरेज सेक्शन -->
 <section class="soft" id="reports">
