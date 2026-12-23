@@ -711,6 +711,18 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   <p style="text-align: center; color: #cbd5e1; font-size: 13px; margin-bottom: 15px;">सहयोग राशि भेजने के बाद नीचे विवरण भरें और अपनी रसीद तुरंत डाउनलोड करें:</p>
   
   <input type="text" id="donorName" placeholder="दानदाता का पूरा नाम *" style="width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff;">
+ <input type="tel" id="donorMobile" maxlength="10" pattern="[6-9]{1}[0-9]{9}" 
+       placeholder="10 अंकों का WhatsApp मोबाइल नंबर *" required 
+       style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px;">
+
+<input type="text" id="donorPan" maxlength="10" 
+       placeholder="PAN नंबर (वैकल्पिक - केवल 80G टैक्स छूट हेतु)" 
+       style="width:100%; padding:10px; margin-bottom:4px; text-transform:uppercase; border-radius:5px;">
+<small style="display:block; color:#cbd5e1; font-size:11.5px; margin-bottom:10px; text-align:left;">
+  * यदि आप आयकर (80G) छूट नहीं लेना चाहते, तो इसे खाली छोड़ दें।
+</small>
+
+
   <input type="text" id="donorAddress" placeholder="पूरा पता (गाँव/शहर, जिला) *" style="width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff;">
   <input type="number" id="donationAmount" placeholder="सहयोग राशि (₹ में) *" style="width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff;">
   <input type="text" id="utrNumber" placeholder="12 अंकों का UTR / Transaction ID *" style="width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff;">
@@ -730,9 +742,11 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   <input type="file" id="donorProfilePhoto" accept="image/*" style="width: 100%; color: #cbd5e1; font-size: 13px;">
 </div>
 
-  <button type="button" onclick="generateReceipt()" class="btn" style="width: 100%; margin-top: 10px; background: #16a34a; color: #fff; font-weight: bold;">
-    रसीद तैयार करें ➔
-  </button>
+  <button type="button" onclick="submitDonationForApproval()" 
+        style="width:100%; background:#eab308; color:#000; font-weight:bold; padding:12px; border:none; border-radius:6px; cursor:pointer; font-size:16px;">
+  ✔ विवरण सबमिट करें (सत्यापन हेतु) →
+</button>
+
 
   <!-- रसीद प्रिव्यू बॉक्स -->
   <div id="receiptBox" style="display: none; margin-top: 20px; padding: 20px; border: 2px solid #12305a; background: #ffffff; color: #1e293b; border-radius: 8px;">
@@ -750,6 +764,11 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
     </div>
     <h4 style="text-align: center; background: #12305a; color: #fff; padding: 5px; margin: 12px 0; font-size: 14px;">आर्थिक सहयोग रसीद (DONATION RECEIPT)</h4>
+   <p style="font-size:13px; margin:6px 0;">
+  <strong>मोबाइल:</strong> <span id="outDonorMobile"></span> &nbsp;|&nbsp; 
+  <strong>PAN:</strong> <span id="outDonorPan" style="text-transform:uppercase;">उपलब्ध नहीं</span>
+</p>
+
     <p style="font-size: 13px; margin: 6px 0;"><strong>रसीद संख्या:</strong> <span id="recNo"></span> &nbsp;|&nbsp; <strong>दिनांक:</strong> <span id="recDate"></span></p>
     <p style="font-size: 14px; line-height: 1.6;">श्री / सुश्री <strong><span id="recName"></span></strong>, निवासी <strong><span id="recAddr"></span></strong> से समाज सेवा एवं शैक्षणिक कार्यों हेतु <strong>₹<span id="recAmt"></span>/-</strong> की सहयोग राशि सधन्यवाद प्राप्त हुई।</p>
     <p style="font-size: 13px; margin: 6px 0;"><strong>UPI / UTR संदर्भ संख्या:</strong> <span id="recUtr"></span></p>
