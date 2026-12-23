@@ -999,39 +999,45 @@ document.getElementById('outDonorMobile').innerText = mobile;
 document.getElementById('outDonorPan').innerText = pan ? pan : "उपलब्ध नहीं";
 
 // Google Sheet और एडमिन Gmail पर डेटा भेजें
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybVRFwLgN79TQkhAuqz5v0vafUe991jo3uofnNDiFR74r5pGfRsfNsjevkq7RCVc9o/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOXXI895KAhmIttXn68KaXIAFWVOqkUhiMAkxPqgndzTYziEcvRYWUCMG-nnCShUVR/exec";
+
 
 try {
-  if (statusEl) {
-    statusEl.style.color = "#f3c623";
-    statusEl.innerText = "⏳ आपका विवरण एडमिन सत्यापन के लिए भेजा जा रहा है...";
-  }
+    if (statusEl) {
+        statusEl.style.color = "#f3c623";
+        statusEl.innerText = "⏳ आपका विवरण एडमिन को भेजा जा रहा है...";
+    }
 
-  await fetch(GOOGLE_SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: name,
-      mobile: mobile,
-      pan: pan,
-      addr: addr,
-      amt: amt,
-      utr: utr
-    })
-  });
+    await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+            name: name,
+            mobile: mobile,
+            pan: pan,
+            addr: addr,
+            amt: amt,
+            utr: utr
+        })
+    });
 
-  alert("✔ धन्यवाद " + name + " जी!\n\nआपका विवरण एडमिन सत्यापन के लिए भेज दिया गया है। बैंक जांच के बाद आपकी 80G रसीद अप्रूव करके आपके WhatsApp नंबर (" + mobile + ") पर भेज दी जाएगी।");
-  
-  // रसीद बॉक्स छिपाए रखें (जब तक एडमिन अप्रूव न करे)
-  document.getElementById('receiptBox').style.display = 'none';
-  if (statusEl) {
-    statusEl.style.color = "#22c55e";
-    statusEl.innerText = "✔ विवरण सफलतापूर्वक सबमिट हो गया (एडमिन सत्यापन लंबित)।";
-  }
+    speakHindi("धन्यवाद " + name + " जी! आपका विवरण एडमिन को सफलतापूर्वक भेज दिया गया है।");
+    alert("✔️ धन्यवाद " + name + " जी!\n\nआपका विवरण एडमिन को सफलतापूर्वक भेज दिया गया है। सत्यापन के बाद आपकी रसीद और प्रमाणपत्र जारी हो जाएगा।");
+
+    // रसीद बॉक्स छिपाए रखें (जब तक एडमिन अप्रूव न करे)
+    const rBox = document.getElementById('receiptBox');
+    if (rBox) rBox.style.display = 'none';
+    
+    if (statusEl) {
+        statusEl.style.color = "#22c55e";
+        statusEl.innerText = "✔️ विवरण सफलतापूर्वक सबमिट हो गया! एडमिन सत्यापन की प्रतीक्षा करें।";
+    }
 } catch (e) {
-  alert("❌ नेटवर्क त्रुटि: कृपया पुनः प्रयास करें।");
+    speakHindi("नेटवर्क त्रुटि! कृपया पुनः प्रयास करें।");
+    alert("❌ नेटवर्क त्रुटि: कृपया पुनः प्रयास करें।");
 }
+
 
 
   
