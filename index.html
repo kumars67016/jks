@@ -790,19 +790,27 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
 
 <script>
-  async function generateReceipt() {
+  async function submitDonationForApproval() {
     const name = document.getElementById('donorName').value.trim();
+    const mobile = document.getElementById('donorMobile').value.trim();
+    const pan = document.getElementById('donorPan').value.trim().toUpperCase();
     const addr = document.getElementById('donorAddress').value.trim();
     const amt = document.getElementById('donationAmount').value.trim();
     const utr = document.getElementById('utrNumber').value.trim();
-    const fileInput = document.getElementById('donorPayScreenshot');
+    const fileInput = document.getElementById('paymentScreenshot');
     const payFile = fileInput && fileInput.files ? fileInput.files[0] : null;
-    const statusEl = document.getElementById('ocrVerifyStatus');
+    const statusEl = document.getElementById('ocrStatusMsg');
 
-    if (!name || !addr || !amt || !utr) {
-      alert("❌ कृपया रसीद बनाने के लिए सभी आवश्यक जानकारी भरें।");
+    if (!name || !mobile || !addr || !amt || !utr) {
+      alert("❌ कृपया विवरण सबमिट करने के लिए सभी आवश्यक (*) बॉक्स भरें।");
       return;
     }
+
+    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+      alert("❌ कृपया 10 अंकों का सही WhatsApp मोबाइल नंबर दर्ज करें।");
+      return;
+    }
+
 
     // 1. 12 अंकों के असली UTR और नकली पैटर्न की जांच
     if (!/^[0-9]{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr) || utr === "123456789012" || utr === "012345678901") {
@@ -867,73 +875,49 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
 
 
+// मोबाइल और PAN को रसीद में भरें
+document.getElementById('outDonorMobile').innerText = mobile;
+document.getElementById('outDonorPan').innerText = pan ? pan : "उपलब्ध नहीं";
 
+// Google Sheet और एडमिन Gmail पर डेटा भेजें
+const GOOGLE_SCRIPT_URL = "यहाँ_अपना_GOOGLE_WEB_APP_URL_पेस्ट_करें";
 
-  document.getElementById('recName').innerText = name;
-  document.getElementById('recAddr').innerText = addr;
-  document.getElementById('recAmt').innerText = amt;
-  document.getElementById('recUtr').innerText = utr;
-  document.getElementById('recDate').innerText = new Date().toLocaleDateString('hi-IN');
-  document.getElementById('recNo').innerText = "JKS-" + Math.floor(1000 + Math.random() * 9000);
+try {
+  if (statusEl) {
+    statusEl.style.color = "#f3c623";
+    statusEl.innerText = "⏳ आपका विवरण एडमिन सत्यापन के लिए भेजा जा रहा है...";
+  }
+
+  await fetch(GOOGLE_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      mobile: mobile,
+      pan: pan,
+      addr: addr,
+      amt: amt,
+      utr: utr
+    })
+  });
+
+  alert("✔ धन्यवाद " + name + " जी!\n\nआपका विवरण एडमिन सत्यापन के लिए भेज दिया गया है। बैंक जांच के बाद आपकी 80G रसीद अप्रूव करके आपके WhatsApp नंबर (" + mobile + ") पर भेज दी जाएगी।");
   
-  document.getElementById('receiptBox').style.display = 'block';
-       
-// तुरंत आधिकारिक डोनर प्रशस्ति पत्र (Certificate) दिखाएं
-let thankBox = document.getElementById('jksAutoThankYouBox');
-if (!thankBox) {
-  thankBox = document.createElement('div');
-  thankBox.id = 'jksAutoThankYouBox';
-  thankBox.style.marginTop = "20px";
-  document.getElementById('receiptBox').after(thankBox);
+  // रसीद बॉक्स छिपाए रखें (जब तक एडमिन अप्रूव न करे)
+  document.getElementById('receiptBox').style.display = 'none';
+  if (statusEl) {
+    statusEl.style.color = "#22c55e";
+    statusEl.innerText = "✔ विवरण सफलतापूर्वक सबमिट हो गया (एडमिन सत्यापन लंबित)।";
+  }
+} catch (e) {
+  alert("❌ नेटवर्क त्रुटि: कृपया पुनः प्रयास करें।");
 }
-  localStorage.setItem('jksLastReceiptHTML', document.getElementById('receiptBox').innerHTML);
 
-const rNo = document.getElementById('recNo').innerText;
-const rDate = document.getElementById('recDate').innerText;
 
-const waMsg = encodeURIComponent(
-  `🙏 *जन कल्याण संस्थान (रेहरा बाजार, बलरामपुर)*\n\n` +
-  `आदरणीय *${name}* जी,\n` +
-  `समाज सेवा और बच्चों की शिक्षा के लिए *₹${amt}* के सहयोग हेतु हार्दिक आभार।\n\n` +
-  `📄 *रसीद क्रमांक:* ${rNo}\n` +
-  `🔢 *UTR / ट्रांजेक्शन ID:* ${utr}\n` +
-  `✅ *स्थिति:* सहयोग प्राप्त\n\n` +
-  `_आपका यह योगदान किसी बच्चे का भविष्य संवारने में मदद करेगा।_`
-);
+  
 
-thankBox.innerHTML = `
-  <div style="background: linear-gradient(145deg, #0f172a, #1e293b); border: 2px solid #eab308; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
-    <h3 style="color: #f3c623; margin: 0 0 6px 0;">🏆 आपका सम्मान प्रशस्ति पत्र तैयार है!</h3>
-    <p style="color: #cbd5e1; font-size: 13px; margin-bottom: 15px;">इसे डाउनलोड करें और WhatsApp स्टेटस या सोशल मीडिया पर गर्व से शेयर करें:</p>
-    
-    <!-- कैनवास जहाँ कलरफुल प्रशस्ति पत्र बनेगा -->
-    <canvas id="jksDonorCardCanvas" width="1200" height="900" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.6); margin-bottom: 15px;"></canvas>
-    
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <button type="button" onclick="downloadJksThankYouCard('${name}')" style="background: linear-gradient(90deg, #eab308, #f59e0b); color: #0f172a; font-weight: bold; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-size: 15px;">
-        ⬇️ प्रशस्ति पत्र डाउनलोड करें (HD Image)
-      </button>
-      
-      <a href="https://wa.me/?text=${waMsg}" target="_blank" style="background: #25D366; color: #fff; text-decoration: none; font-weight: bold; padding: 12px; border-radius: 8px; font-size: 15px; display: block;">
-        📲 अपने WhatsApp पर रसीद विवरण सेव करें
-      </a>
-    </div>
-  </div>
-`;
 
-// प्रशस्ति पत्र बनाने का फंक्शन कॉल करें
-renderJksCertificate(name, rNo, rDate);
-
-// बोलकर दानदाता का नाम लेकर धन्यवाद दें
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.cancel();
-  const thankSpeech = new SpeechSynthesisUtterance(
-    `आदरणीय ${name} जी, जन कल्याण संस्थान में सहयोग के लिए आपका हृदय से धन्यवाद। आपका प्रशस्ति पत्र तैयार है।`
-  );
-  thankSpeech.lang = 'hi-IN';
-  thankSpeech.rate = 0.95;
-  window.speechSynthesis.speak(thankSpeech);
-}
 
 } // <--- यह आपके generateReceipt() फंक्शन का बंद होने वाला ब्रैकेट है
 
