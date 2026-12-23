@@ -746,19 +746,35 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
   <input type="text" id="utrNumber" placeholder="12 अंकों का UTR / Transaction ID *" style="width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff;">
           <div style="margin: 10px 0; text-align: left; background: #16181d; padding: 10px 12px; border: 1px dashed #eab308; border-radius: 8px;">
           <label style="color: #f3c623; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">
-            📸 पेमेंट स्क्रीनशॉट अपलोड करें (10 मिनट के भीतर का) *
-          </label>
-          <input type="file" id="donorPayScreenshot" accept="image/*" style="color: #e2e8f0; font-size: 13px; width: 100%;">
-          <small id="ocrVerifyStatus" style="color: #94a3b8; font-size: 11px; display: block; margin-top: 4px;">
-            स्क्रीनशॉट में लिखा UTR नंबर और आपका टाइप किया UTR स्वतः जांचा जाएगा।
-          </small>
-        </div>
-<div style="margin: 10px 0; text-align: left;">
-  <label style="color: #f3c623; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">
-    🖼️ अपनी फोटो लगाएं (वैकल्पिक - प्रशस्ति पत्र के लिए):
-  </label>
-  <input type="file" id="donorProfilePhoto" accept="image/*" style="width: 100%; color: #cbd5e1; font-size: 13px;">
+            📷 पेमेंट स्क्रीनशॉट अपलोड करें (15 मिनट के भीतर का) *
+</label>
+<input type="file" id="donorPayScreenshot" accept="image/*" onchange="previewAndReadUTR(this)" style="width:100%; color:#fff;">
+<div id="payPreviewWrap" style="display:none; margin-top:8px;">
+    <img id="payPreviewImg" src="" style="max-width:160px; border-radius:6px; border:1px solid #f3c623;">
 </div>
+<small id="ocrVerifyStatus" style="color:#94a3b8; font-size:11.5px; display:block; margin-top:5px;">
+    स्क्रीनशॉट में लिखा UTR नंबर और आपका टाइप किया UTR स्वतः जांचा जाएगा।
+</small>
+</div>
+
+<div style="margin: 10px 0; text-align: left;">
+    <label style="color: #f3c623; font-size: 13px; font-weight: bold; display: block; margin-bottom: 5px;">
+        🖼️ अपनी फोटो लगाएं (वैकल्पिक - प्रशस्ति पत्र के लिए):
+    </label>
+    <input type="file" id="donorProfilePhoto" accept="image/*" onchange="previewDonorImg(this)" style="width:100%; color:#fff;">
+    <div id="profilePreviewWrap" style="display:none; margin-top:8px;">
+        <img id="profilePreviewImg" src="" style="width:90px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #22c55e;">
+    </div>
+</div>
+
+        🖼️ अपनी फोटो लगाएं (वैकल्पिक - प्रशस्ति पत्र के लिए):
+    </label>
+    <input type="file" id="donorProfilePhoto" accept="image/*" onchange="previewDonorImg(this)" style="width:100%; color:#fff;">
+    <div id="profilePreviewWrap" style="display:none; margin-top:8px;">
+        <img id="profilePreviewImg" src="" style="width:90px; height:90px; object-fit:cover; border-radius:6px; border:1px solid #22c55e;">
+    </div>
+</div>
+
 
   <button type="button" onclick="submitDonationForApproval()" 
         style="width:100%; background:#eab308; color:#000; font-weight:bold; padding:12px; border:none; border-radius:6px; cursor:pointer; font-size:16px;">
@@ -792,103 +808,202 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     <p style="font-size: 13px; margin: 6px 0;"><strong>UPI / UTR संदर्भ संख्या:</strong> <span id="recUtr"></span></p>
     <div style="text-align: right; margin-top: 25px;">
       <img src="sign.png" alt="Signature" style="height: 35px;"><br>
-       </div>
-  <div style="text-align: center; margin-top: 15px;">
-    <button type="button" onclick="downloadReceiptImage()" style="background: #1e3a8a; color: #ffffff; font-weight: bold; padding: 10px 22px; border: 2px solid #eab308; border-radius: 8px; cursor: pointer; font-size: 14px;">
-      📥 रसीद डाउनलोड करें (PNG)
-    </button>
-  </div>
+               </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <button type="button" onclick="downloadReceiptImage()" style="background:#12305a; color:#fff; padding:10px 18px; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
+                📥 रसीद डाउनलोड करें (PNG)
+            </button>
+        </div>
+    </div>
 </div>
 
-      <script>
-  const ocrLib = document.createElement('script');
-  ocrLib.src = 'https://unpkg.com' + '/tesseract.js@5/dist/tesseract.min.js';
-  document.head.appendChild(ocrLib);
+<script>
+const ocrLib = document.createElement('script');
+ocrLib.src = 'https://unpkg.com' + '/tesseract.js@5/dist/tesseract.min.js';
+document.head.appendChild(ocrLib);
 </script>
 
-
 <script>
-  async function submitDonationForApproval() {
+// हिंदी AI वॉइस बोलने वाला फंक्शन
+function speakHindi(text) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'hi-IN';
+        msg.rate = 0.95;
+        msg.pitch = 1;
+        window.speechSynthesis.speak(msg);
+    }
+}
+
+// दानदाता की फोटो का प्रीव्यू
+function previewDonorImg(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('profilePreviewImg').src = e.target.result;
+            document.getElementById('profilePreviewWrap').style.display = 'block';
+            const certPhoto = document.getElementById('outMemPhoto');
+            if (certPhoto) certPhoto.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// पेमेंट स्क्रीनशॉट का प्रीव्यू और UTR पढ़ना
+async function previewAndReadUTR(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const statusEl = document.getElementById('ocrVerifyStatus');
+    
+    document.getElementById('payPreviewImg').src = URL.createObjectURL(file);
+    document.getElementById('payPreviewWrap').style.display = 'block';
+    statusEl.style.color = "#f3c623";
+    statusEl.innerText = "⏳ स्क्रीनशॉट से UTR नंबर पढ़ा जा रहा है...";
+
+    try {
+        const processedImg = await prepareImageForOCR(file);
+        const result = await Tesseract.recognize(processedImg, 'eng');
+        const utrMatch = result.data.text.replace(/\s+/g, '').match(/\d{12}/);
+        if (utrMatch) {
+            document.getElementById('utrNumber').value = utrMatch[0];
+            statusEl.style.color = "#22c55e";
+            statusEl.innerText = "✅ स्क्रीनशॉट से UTR नंबर मिल गया: " + utrMatch[0];
+            speakHindi("स्क्रीनशॉट से यू टी आर नंबर मिल गया है।");
+        } else {
+            statusEl.style.color = "#facc15";
+            statusEl.innerText = "⚠️ ऑटो-रीड नहीं हो पाया, कृपया नीचे सही 12 अंकों का UTR नंबर भरें।";
+            speakHindi("कृपया नीचे सही बारह अंकों का यू टी आर नंबर खुद भरें।");
+        }
+    } catch (e) {
+        statusEl.innerText = "⚠️ कृपया नीचे सही 12 अंकों का UTR नंबर भरें।";
+    }
+}
+
+// डार्क मोड स्क्रीनशॉट को पढ़ने लायक बनाने वाला हेल्पर फंक्शन
+function prepareImageForOCR(file) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            ctx.drawImage(img, 0, 0);
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = imgData.data;
+            let darkCount = 0;
+            for (let i = 0; i < d.length; i += 40) {
+                if (d[i] < 80 && d[i+1] < 80 && d[i+2] < 80) darkCount++;
+            }
+            if (darkCount > (d.length / 40) * 0.5) {
+                for (let i = 0; i < d.length; i += 4) {
+                    d[i] = 255 - d[i];
+                    d[i+1] = 255 - d[i+1];
+                    d[i+2] = 255 - d[i+2];
+                }
+                ctx.putImageData(imgData, 0, 0);
+            }
+            resolve(canvas.toDataURL());
+        };
+    });
+}
+
+async function submitDonationForApproval() {
     const name = document.getElementById('donorName').value.trim();
     const mobile = document.getElementById('donorMobile').value.trim();
     const pan = document.getElementById('donorPan').value.trim().toUpperCase();
     const addr = document.getElementById('donorAddress').value.trim();
     const amt = document.getElementById('donationAmount').value.trim();
     const utr = document.getElementById('utrNumber').value.trim();
-    const fileInput = document.getElementById('paymentScreenshot');
+    
+    const fileInput = document.getElementById('donorPayScreenshot');
     const payFile = fileInput && fileInput.files ? fileInput.files[0] : null;
-    const statusEl = document.getElementById('ocrStatusMsg');
+    const statusEl = document.getElementById('ocrVerifyStatus');
 
     if (!name || !mobile || !addr || !amt || !utr) {
-      alert("❌ कृपया विवरण सबमिट करने के लिए सभी आवश्यक (*) बॉक्स भरें।");
-      return;
+        speakHindi("त्रुटि! कृपया विवरण सबमिट करने के लिए सभी आवश्यक बॉक्स भरें।");
+        alert("❌ कृपया विवरण सबमिट करने के लिए सभी आवश्यक (*) बॉक्स भरें!");
+        return;
     }
 
     if (!/^[6-9][0-9]{9}$/.test(mobile)) {
-      alert("❌ कृपया 10 अंकों का सही WhatsApp मोबाइल नंबर दर्ज करें।");
-      return;
+        speakHindi("त्रुटि! कृपया दस अंकों का सही व्हाट्सएप मोबाइल नंबर दर्ज करें।");
+        alert("❌ कृपया 10 अंकों का सही WhatsApp मोबाइल नंबर दर्ज करें।");
+        return;
     }
 
-
-    // 1. 12 अंकों के असली UTR और नकली पैटर्न की जांच
-    if (!/^[0-9]{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr) || utr === "123456789012" || utr === "012345678901") {
-      alert("❌ त्रुटि: कृपया सही 12 अंकों का असली UTR नंबर दर्ज करें। नकली या दोहराए गए नंबर अमान्य हैं।");
-      return;
+    if (!/^[0-9]{12}$/.test(utr) || /^(\d)\1{11}$/.test(utr)) {
+        speakHindi("त्रुटि! कृपया सही बारह अंकों का असली यू टी आर नंबर दर्ज करें।");
+        alert("❌ त्रुटि: कृपया सही 12 अंकों का असली UTR नंबर दर्ज करें।");
+        return;
     }
 
-    // 2. एक ही UTR से दोबारा रसीद बनाने पर रोक
     const usedUtrs = JSON.parse(localStorage.getItem('jks_used_utrs') || '[]');
     if (usedUtrs.includes(utr)) {
-      alert("❌ त्रुटि: इस UTR नंबर से पहले ही रसीद बनाई जा चुकी है!");
-      return;
+        speakHindi("त्रुटि! इस यू टी आर नंबर से पहले ही रसीद बनाई जा चुकी है।");
+        alert("❌ त्रुटि: इस UTR नंबर से पहले ही रसीद बनाई जा चुकी है!");
+        return;
     }
 
-    // 3. स्क्रीनशॉट अपलोड की अनिवार्यता
     if (!payFile || !payFile.type.startsWith('image/')) {
-      alert("❌ त्रुटि: कृपया पेमेंट का स्पष्ट स्क्रीनशॉट अपलोड करें।");
-      return;
+        speakHindi("त्रुटि! कृपया पेमेंट का स्पष्ट स्क्रीनशॉट अपलोड करें।");
+        alert("❌ त्रुटि: कृपया पेमेंट का स्पष्ट स्क्रीनशॉट अपलोड करें।");
+        return;
     }
 
-    // 4. 10 मिनट की समय-सीमा की जांच (स्क्रीनशॉट 10 मिनट से पुराना न हो)
+    // अधिकतम 15 मिनट की समय-सीमा की जांच
     const nowTime = Date.now();
     const fileTime = payFile.lastModified;
-    const tenMinutesMs = 10 * 60 * 1000;
-    if ((nowTime - fileTime) > tenMinutesMs) {
-      alert("⏳ समय समाप्त: यह स्क्रीनशॉट 10 मिनट से अधिक पुराना है! कृपया अभी किए गए ताज़ा पेमेंट का स्क्रीनशॉट अपलोड करें।");
-      return;
+    const fifteenMinutesMs = 15 * 60 * 1000;
+    if ((nowTime - fileTime) > fifteenMinutesMs) {
+        speakHindi("समय समाप्त! यह स्क्रीनशॉट पंद्रह मिनट से अधिक पुराना है। कृपया अभी किए गए पेमेंट का स्क्रीनशॉट अपलोड करें।");
+        alert("⏳ समय समाप्त: यह स्क्रीनशॉट 15 मिनट से अधिक पुराना है! कृपया अभी किए गए पेमेंट का स्क्रीनशॉट अपलोड करें।");
+        return;
     }
 
-    // 5. AI OCR द्वारा स्क्रीनशॉट के अंदर से UTR नंबर का मिलान
     if (statusEl) {
-      statusEl.style.color = "#f3c623";
-      statusEl.innerText = "⏳ स्क्रीनशॉट से UTR नंबर की जांच हो रही है, कृपया 5-10 सेकंड प्रतीक्षा करें...";
+        statusEl.style.color = "#f3c623";
+        statusEl.innerText = "⏳ स्क्रीनशॉट से UTR नंबर की जांच हो रही है, कृपया प्रतीक्षा करें...";
     }
+    speakHindi("कृपया प्रतीक्षा करें, स्क्रीनशॉट से यू टी आर नंबर की जांच हो रही है।");
 
     try {
-      const result = await Tesseract.recognize(payFile, 'eng');
-      const extractedDigitsOnly = result.data.text.replace(/\D/g, '');
+        const processedImg = await prepareImageForOCR(payFile);
+        const result = await Tesseract.recognize(processedImg, 'eng');
+        const extractedDigitsOnly = result.data.text.replace(/\D/g, '');
 
-      if (!extractedDigitsOnly.includes(utr)) {
-        if (statusEl) {
-          statusEl.style.color = "#ef4444";
-          statusEl.innerText = "❌ मिलान असफल: स्क्रीनशॉट में यह UTR नंबर नहीं मिला!";
+        if (!extractedDigitsOnly.includes(utr)) {
+            if (statusEl) {
+                statusEl.style.color = "#ef4444";
+                statusEl.innerText = "❌ मिलान असफल: स्क्रीनशॉट में यह UTR नंबर नहीं मिला!";
+            }
+            speakHindi("सत्यापन असफल! आपके द्वारा डाला गया यू टी आर नंबर स्क्रीनशॉट से मेल नहीं खा रहा है।");
+            alert("❌ सत्यापन असफल: आपके द्वारा डाला गया UTR नंबर (" + utr + ") अपलोड किए गए स्क्रीनशॉट से मेल नहीं खा रहा है।");
+            return;
         }
-        alert("❌ सत्यापन असफल: आपके द्वारा डाला गया UTR नंबर (" + utr + ") अपलोड किए गए स्क्रीनशॉट से मेल नहीं खा रहा है! कृपया सही स्क्रीनशॉट और सही UTR डालें।");
-        return;
-      }
 
-      // सत्यापन सफल होने पर UTR को सुरक्षित करें
-      usedUtrs.push(utr);
-      localStorage.setItem('jks_used_utrs', JSON.stringify(usedUtrs));
+        usedUtrs.push(utr);
+        localStorage.setItem('jks_used_utrs', JSON.stringify(usedUtrs));
 
-      if (statusEl) {
-        statusEl.style.color = "#22c55e";
-        statusEl.innerText = "✅ स्क्रीनशॉट एवं UTR सफलतापूर्वक सत्यापित!";
-      }
+        if (statusEl) {
+            statusEl.style.color = "#22c55e";
+            statusEl.innerText = "✅ स्क्रीनशॉट एवं UTR सफलतापूर्वक सत्यापित!";
+        }
+        speakHindi("सत्यापन सफल! आपका विवरण एडमिन को भेजा जा रहा है।");
     } catch (err) {
-      alert("⚠️ स्क्रीनशॉट पढ़ने में समस्या आई। कृपया साफ़ और बिना कटा हुआ पेमेंट स्क्रीनशॉट अपलोड करें।");
-      return;
+        speakHindi("स्क्रीनशॉट पढ़ने में समस्या आई है। कृपया साफ पेमेंट स्क्रीनशॉट अपलोड करें।");
+        alert("⚠️ स्क्रीनशॉट पढ़ने में समस्या आई। कृपया साफ पेमेंट स्क्रीनशॉट अपलोड करें।");
+        return;
     }
+
+
+
+
+
+        
 
 
 
