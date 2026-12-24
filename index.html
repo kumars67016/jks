@@ -823,6 +823,15 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     </button>
   </div>
 </div>
+<!-- प्रशस्ति पत्र (Certificate) प्रिव्यू बॉक्स -->
+<div id="certificateBox" style="display: none; max-width: 550px; margin: 20px auto; text-align: center; background: #16181d; padding: 15px; border-radius: 12px; border: 1px solid #eab308;">
+  <h4 style="color: #f3c623; margin-top: 0;">✨ सम्मान प्रशस्ति पत्र ✨</h4>
+  <canvas id="jksDonorCardCanvas" width="1200" height="900" style="width: 100%; height: auto; border-radius: 8px; border: 2px solid #eab308;"></canvas>
+  <div style="margin-top: 12px;">
+          <button type="button" onclick="downloadJksThankYouCard(document.getElementById('recName').innerText || 'Donor')" style="background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">📥 प्रशस्ति पत्र डाउनलोड करें (PNG)</button>
+
+  </div>
+</div>
 
       <script>
   const ocrLib = document.createElement('script');
@@ -1087,6 +1096,8 @@ async function checkAndDownloadReceipt() {
 
     // प्रशस्ति पत्र (Certificate) भी साथ में तैयार करें
     renderJksCertificate(data.name, data.receiptNo, data.date);
+     if(document.getElementById('certificateBox')) document.getElementById('certificateBox').style.display = 'block';
+
   }else {
     
   
