@@ -772,6 +772,12 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
         style="width:100%; background:#eab308; color:#000; font-weight:bold; padding:12px; border:none; border-radius:6px; cursor:pointer; font-size:16px;">
   ✔ विवरण सबमिट करें (सत्यापन हेतु) →
 </button>
+<!-- डोनर द्वारा रसीद खोजने और डाउनलोड करने का बॉक्स -->
+<div style="margin-top: 20px; padding: 15px; background: #16181d; border: 1px solid #eab308; border-radius: 8px; text-align: center;">
+  <h4 style="color: #f3c623; margin-top: 0;">अपनी रसीद / प्रशस्ति पत्र डाउनलोड करें</h4>
+  <input type="number" id="searchMobileInput" placeholder="पंजीकृत 10 अंकों का मोबाइल नंबर डालें" style="padding: 10px; width: 90%; margin-bottom: 10px; border-radius: 5px; border: none;">
+  <button type="button" onclick="checkAndDownloadReceipt()" style="padding: 10px 20px; background: #22c55e; color: white; font-weight: bold; border: none; border-radius: 5px; cursor: pointer;">रसीद खोजें और डाउनलोड करें</button>
+</div>
 
 
   <!-- रसीद प्रिव्यू बॉक्स -->
@@ -1047,6 +1053,26 @@ try {
 
 
 } // <--- यह आपके generateReceipt() फंक्शन का बंद होने वाला ब्रैकेट है
+// डोनर द्वारा रसीद खोजने और डाउनलोड करने का फ़ंक्शन
+async function checkAndDownloadReceipt() {
+  const searchMobile = document.getElementById('searchMobileInput').value; // इनपुट बॉक्स से नंबर लें
+  
+  // Google Script से डेटा मंगवाएं (इसके लिए Apps Script में doGet() फ़ंक्शन होना ज़रूरी है)
+  const response = await fetch(GOOGLE_SCRIPT_URL + "?mobile=" + searchMobile);
+  const data = await response.json();
+  
+  if (data.status === "Approved") {
+    // रसीद बॉक्स दिखाएं
+    document.getElementById('receiptBox').style.display = 'block';
+    
+    // रसीद में नाम और राशि भरें
+    document.getElementById('outDonorName').innerText = data.name;
+    // आपका पुराना सर्टिफिकेट/रसीद बनाने वाला फ़ंक्शन कॉल करें
+    renderJksCertificate(data.name, data.amt); 
+  } else {
+    alert("आपकी रसीद अभी पेंडिंग है या विवरण गलत है।");
+  }
+}
 
 // कलरफुल डोनर प्रशस्ति पत्र (Certificate) बनाने का फंक्शन
 function renderJksCertificate(donorName, receiptNo, receiptDate) {
