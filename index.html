@@ -1015,7 +1015,7 @@ document.getElementById('outDonorMobile').innerText = mobile;
 document.getElementById('outDonorPan').innerText = pan ? pan : "उपलब्ध नहीं";
 
 // Google Sheet और एडमिन Gmail पर डेटा भेजें
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOXXI895KAhmlttXn68KaXlAFWVOqkUhiMAkxPqgndzTYziEcvRYWUCMG-nnCShUVR/exec";
+ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQuGgzZHBDVZwKHucDclLRqm67PGYdSXsYXherzG2o77ndrFcOyOvj0zXIqjWmujl2/exec";
 
 
 
@@ -1066,7 +1066,7 @@ try {
 // डोनर द्वारा रसीद खोजने और डाउनलोड करने का फ़ंक्शन
 async function checkAndDownloadReceipt() {
   const searchMobile = document.getElementById('searchMobileInput').value; // इनपुट बॉक्स से नंबर लें
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOXXI895KAhmlttXn68KaXlAFWVOqkUhiMAkxPqgndzTYziEcvRYWUCMG-nnCShUVR/exec";
+ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQuGgzZHBDVZwKHucDclLRqm67PGYdSXsYXherzG2o77ndrFcOyOvj0zXIqjWmujl2/exec";
   // Google Script से डेटा मंगवाएं (इसके लिए Apps Script में doGet() फ़ंक्शन होना ज़रूरी है)
   const response = await fetch(GOOGLE_SCRIPT_URL + "?mobile=" + searchMobile);
   const data = await response.json();
@@ -1682,9 +1682,9 @@ window.addEventListener('DOMContentLoaded', () => {
     // 4. 10 मिनट की समय-सीमा की जांच
     const nowTime = Date.now();
     const fileTime = payFile.lastModified;
-    const tenMinutesMs = 10 * 60 * 1000;
+    const tenMinutesMs = 15 * 60 * 1000;
     if ((nowTime - fileTime) > tenMinutesMs) {
-      alert("⏳ समय समाप्त: यह स्क्रीनशॉट 10 मिनट से अधिक पुराना है! कृपया अभी किए गए ताज़ा पेमेंट का स्क्रीनशॉट अपलोड करें।");
+      alert("⏳ समय समाप्त: यह स्क्रीनशॉट 15 मिनट से अधिक पुराना है! कृपया अभी किए गए ताज़ा पेमेंट का स्क्रीनशॉट अपलोड करें।");
       return;
     }
 
