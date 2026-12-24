@@ -1061,15 +1061,26 @@ async function checkAndDownloadReceipt() {
   const response = await fetch(GOOGLE_SCRIPT_URL + "?mobile=" + searchMobile);
   const data = await response.json();
   
-  if (data.status === "Approved") {
-    // रसीद बॉक्स दिखाएं
+    if (data.status === "Approved") {
     document.getElementById('receiptBox').style.display = 'block';
     
-    // रसीद में नाम और राशि भरें
-    document.getElementById('outDonorName').innerText = data.name;
-    // आपका पुराना सर्टिफिकेट/रसीद बनाने वाला फ़ंक्शन कॉल करें
-    renderJksCertificate(data.name, data.amt); 
-  } else {
+    // रसीद के सभी खाली हिस्सों में डेटा भरें
+    if(document.getElementById('outDonorMobile')) document.getElementById('outDonorMobile').innerText = data.mobile;
+    if(document.getElementById('outDonorPan')) document.getElementById('outDonorPan').innerText = data.pan;
+    if(document.getElementById('outReceiptNo')) document.getElementById('outReceiptNo').innerText = data.receiptNo;
+    if(document.getElementById('outReceiptDate')) document.getElementById('outReceiptDate').innerText = data.date;
+    if(document.getElementById('outDonorName')) document.getElementById('outDonorName').innerText = data.name;
+    if(document.getElementById('outDonorAddress')) document.getElementById('outDonorAddress').innerText = data.address;
+    if(document.getElementById('outDonationAmount')) document.getElementById('outDonationAmount').innerText = data.amt;
+    if(document.getElementById('outUtrNumber')) document.getElementById('outUtrNumber').innerText = data.utr;
+
+    // प्रशस्ति पत्र (Certificate) भी साथ में तैयार करें
+    renderJksCertificate(data.name, data.receiptNo, data.date);
+  }else {
+    
+  
+
+
     alert("आपकी रसीद अभी पेंडिंग है या विवरण गलत है।");
   }
 }
