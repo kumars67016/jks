@@ -1056,7 +1056,7 @@ try {
 // डोनर द्वारा रसीद खोजने और डाउनलोड करने का फ़ंक्शन
 async function checkAndDownloadReceipt() {
   const searchMobile = document.getElementById('searchMobileInput').value; // इनपुट बॉक्स से नंबर लें
-  
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOXXI895KAhmlttXn68KaXlAFWVOqkUhiMAkxPqgndzTYziEcvRYWUCMG-nnCShUVR/exec";
   // Google Script से डेटा मंगवाएं (इसके लिए Apps Script में doGet() फ़ंक्शन होना ज़रूरी है)
   const response = await fetch(GOOGLE_SCRIPT_URL + "?mobile=" + searchMobile);
   const data = await response.json();
