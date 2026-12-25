@@ -2407,6 +2407,15 @@ window.addEventListener('load', function() {
   });
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("img").forEach(function(img, index) {
+    if (index > 2 && !img.hasAttribute("loading")) {
+      img.setAttribute("loading", "lazy");
+    }
+  });
+});
+</script>
 
   
 
