@@ -824,37 +824,33 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
     <p style="font-size: 13px; margin: 6px 0;"><strong>रसीद संख्या:</strong> <span id="recNo"></span> &nbsp;|&nbsp; <strong>दिनांक:</strong> <span id="recDate"></span></p>
     <p style="font-size: 14px; line-height: 1.6;">श्री / सुश्री <strong><span id="recName"></span></strong>, निवासी <strong><span id="recAddr"></span></strong> से समाज सेवा एवं शैक्षणिक कार्यों हेतु <strong>₹<span id="recAmt"></span>/-</strong> की सहयोग राशि सधन्यवाद प्राप्त हुई।</p>
     <p style="font-size: 13px; margin: 6px 0;"><strong>UPI / UTR संदर्भ संख्या:</strong> <span id="recUtr"></span></p>
-   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; padding-top: 10px;">
+   <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px; padding-top: 10px; gap: 8px;">
   
   <!-- बाईं तरफ: वेबसाइट QR कोड -->
   <div style="text-align: center;">
-    <img src="website-qr.png" alt="QR Code" style="width: 75px; height: 75px; object-fit: contain;">
+    <img src="website-qr.png" alt="QR Code" style="width: 72px; height: 72px; object-fit: contain; background: #fff; padding: 3px; border-radius: 6px;">
   </div>
 
   <!-- बीच में: संस्था की गोल मुहर -->
   <div style="text-align: center;">
-    <img src="gol-mohar.png" alt="संस्था की मुहर" style="width: 80px; height: 80px; object-fit: contain;">
+    <img src="gol-mohar.png" class="clean-stamp" alt="संस्था की मुहर" style="width: 85px; height: 85px; object-fit: contain;">
   </div>
 
   <!-- दाईं तरफ: प्रबन्धक की मुहर और हस्ताक्षर -->
   <div style="text-align: center;">
-    <div style="position: relative; display: inline-block; width: 105px; height: 80px;">
-      <img src="prabandhak-mohar.png" alt="प्रबन्धक मुहर" style="width: 90px; height: 70px; object-fit: contain; position: absolute; left: 5px; top: 5px; z-index: 1;">
-      <img src="sign.png" alt="हस्ताक्षर" style="width: 80px; position: absolute; left: 12px; top: 15px; z-index: 2;">
+    <div style="position: relative; display: inline-block; width: 115px; height: 80px;">
+      <img src="prabandhak-mohar.png" class="clean-stamp" alt="" style="width: 105px; height: 55px; object-fit: contain; position: absolute; left: 5px; top: 22px; z-index: 1;">
+      <img src="sign.png" class="clean-stamp" alt="हस्ताक्षर" style="width: 85px; position: absolute; left: 15px; top: 5px; z-index: 2;">
     </div>
-    <div style="border-top: 1px solid #333; padding-top: 3px; font-size: 11px; font-weight: bold;">
+    <div style="border-top: 1px solid #888; padding-top: 4px; font-size: 11px; font-weight: bold;">
       प्रबन्धक, जन कल्याण संस्थान
     </div>
   </div>
 
- 
+</div>
 
 <div style="text-align: center; margin-top: 15px;">
-  <button type="button" onclick="downloadReceipt()" style="background: #12305a; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer;">
-    📥 रसीद डाउनलोड करें (PNG)
-  </button>
-</div>
-</div>
+
 
     <button type="button" onclick="downloadReceiptImage()" style="background: #1e3a8a; color: #ffffff; font-weight: bold; padding: 10px 22px; border: 2px solid #eab308; border-radius: 8px; cursor: pointer; font-size: 14px;">
       📥 रसीद डाउनलोड करें (PNG)
@@ -2354,6 +2350,32 @@ if (type === 'result') { out.innerHTML = `<div style="border:2px solid #12305a; 
 
     window.speechSynthesis.speak(utterance);
   }
+</script>
+<script>
+window.addEventListener('load', function() {
+  document.querySelectorAll('.clean-stamp').forEach(function(img) {
+    function makeTransparent() {
+      if (!img.naturalWidth || img.dataset.cleaned) return;
+      var canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      var imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      var data = imgData.data;
+      for (var i = 0; i < data.length; i += 4) {
+        if (data[i] > 210 && data[i+1] > 210 && data[i+2] > 210) {
+          data[i+3] = 0;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+      img.dataset.cleaned = 'true';
+      img.src = canvas.toDataURL('image/png');
+    }
+    if (img.complete) makeTransparent();
+    else img.onload = makeTransparent;
+  });
+});
 </script>
 
   
