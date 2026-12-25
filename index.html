@@ -1253,21 +1253,35 @@ function renderJksCertificate(donorName, receiptNo, receiptDate) {
     ctx.font = "italic bold 25px sans-serif";
     ctx.fillText('"मानव सेवा ही सबसे बड़ा धर्म है — हम आपके उज्ज्वल भविष्य की कामना करते हैं।"', 600, 685);
 
-    // नीचे बाईं तरफ: संस्था की मुहर
-    ctx.beginPath();
-    ctx.arc(230, 775, 48, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(30, 58, 138, 0.1)";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#1e3a8a";
-    ctx.stroke();
+      // बिना बैकग्राउंड के इमेज कैनवास पर बनाने का फंक्शन
+    function drawCleanStamp(src, x, y, w, h) {
+      const sImg = new Image();
+      sImg.onload = function() {
+        const tCan = document.createElement('canvas');
+        tCan.width = sImg.naturalWidth;
+        tCan.height = sImg.naturalHeight;
+        const tCtx = tCan.getContext('2d');
+        tCtx.drawImage(sImg, 0, 0);
+        const imgData = tCtx.getImageData(0, 0, tCan.width, tCan.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i] > 165 && d[i+1] > 165 && d[i+2] > 165) {
+            d[i+3] = 0;
+          }
+        }
+        tCtx.putImageData(imgData, 0, 0);
+        ctx.drawImage(tCan, x, y, w, h);
+      };
+      sImg.src = src;
+    }
 
-    ctx.fillStyle = "#1e3a8a";
-    ctx.font = "bold 16px sans-serif";
-    ctx.fillText("जन कल्याण", 230, 770);
-    ctx.fillText("संस्थान (रजि.)", 230, 792);
+    // नीचे बाईं तरफ: संस्था की असली गोल मुहर
+    drawCleanStamp("gol-mohar.png", 165, 705, 130, 130);
 
-    // नीचे दाईं तरफ: अधिकृत हस्ताक्षर
+    // नीचे दाईं तरफ: प्रबन्धक की मुहर और हस्ताक्षर
+    drawCleanStamp("prabandhak-mohar.png", 885, 710, 165, 85);
+    drawCleanStamp("sign.png", 900, 685, 140, 75);
+
     ctx.strokeStyle = "#334155";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1277,10 +1291,13 @@ function renderJksCertificate(donorName, receiptNo, receiptDate) {
 
     ctx.fillStyle = "#0f172a";
     ctx.font = "bold 22px sans-serif";
-    ctx.fillText("अध्यक्ष / सचिव", 970, 810);
+    ctx.fillText("प्रबन्धक / अधिकृत हस्ताक्षर", 970, 810);
     ctx.fillStyle = "#b45309";
     ctx.font = "19px sans-serif";
     ctx.fillText("जन कल्याण संस्थान", 970, 836);
+
+
+    
   };
 
   // 7. बाईं तरफ डोनर की फ़ोटो या गोल्ड मेडल बैज
