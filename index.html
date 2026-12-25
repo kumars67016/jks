@@ -838,10 +838,11 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
   <!-- दाईं तरफ: प्रबन्धक की मुहर और हस्ताक्षर -->
   <div style="text-align: center;">
-        <div style="position: relative; display: inline-block; width: 120px; height: 95px; overflow: visible;">
-      <img src="prabandhak-mohar.png" alt="प्रबन्धक मुहर" style="width: 115px; height: 60px; object-fit: contain; position: absolute; left: 2px; top: 36px; z-index: 1; mix-blend-mode: multiply; filter: contrast(1.25) brightness(1.08);">
-      <img src="sign.png" alt="हस्ताक्षर" style="width: 85px; height: auto; position: absolute; left: 18px; top: -4px; z-index: 2; mix-blend-mode: multiply; filter: contrast(1.3) brightness(1.1);">
+            <div style="position: relative; display: inline-block; width: 135px; height: 105px;">
+      <img src="prabandhak-mohar.png" alt="प्रबन्धक मुहर" style="width: 130px; height: 65px; object-fit: contain; position: absolute; left: 2px; top: 40px; z-index: 2; mix-blend-mode: multiply; filter: contrast(1.4) brightness(1.1);">
+      <img src="sign.png" alt="हस्ताक्षर" style="width: 85px; height: auto; position: absolute; left: 25px; top: 0px; z-index: 1; mix-blend-mode: multiply; filter: contrast(1.3) brightness(1.1);">
     </div>
+
 
     <div style="border-top: 1px solid #888; padding-top: 4px; font-size: 11px; font-weight: bold;">
       प्रबन्धक, जन कल्याण संस्थान
@@ -850,13 +851,15 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
 </div>
 
-<div style="text-align: center; margin-top: 15px;">
+<div id="receiptDownloadWrap" style="text-align: center; margin-top: 15px;">
+  <button type="button" onclick="downloadReceiptImage()" style="background: #12305a; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+    📥 रसीद डाउनलोड करें (PNG)
+  </button>
+</div>
+<div id="receiptFooterNote" style="display: none; text-align: center; margin-top: 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #334155; font-weight: 500;">
+  यह एक डिजिटल रसीद है। आपके उदार सहयोग के लिए जन कल्याण संस्थान हृदय से आभारी है।
+</div>
 
-
-    <button type="button" onclick="downloadReceiptImage()" style="background: #1e3a8a; color: #ffffff; font-weight: bold; padding: 10px 22px; border: 2px solid #eab308; border-radius: 8px; cursor: pointer; font-size: 14px;">
-      📥 रसीद डाउनलोड करें (PNG)
-    </button>
-  </div>
 </div>
 <!-- प्रशस्ति पत्र (Certificate) प्रिव्यू बॉक्स -->
 <div id="certificateBox" style="display: none; max-width: 550px; margin: 20px auto; text-align: center; background: #16181d; padding: 15px; border-radius: 12px; border: 1px solid #eab308;">
@@ -1378,18 +1381,25 @@ function downloadJksThankYouCard(donorName) {
  
   link.click();
 }
-// 1. रसीद को PNG इमेज के रूप में डाउनलोड करने का फंक्शन
+ // 1. रसीद को PNG इमेज के रूप में डाउनलोड करने का फंक्शन
 function downloadReceiptImage() {
   const box = document.getElementById('receiptBox');
   if (!box) return;
+  const btnWrap = document.getElementById('receiptDownloadWrap');
+  const note = document.getElementById('receiptFooterNote');
   const runCapture = () => {
-    html2canvas(box, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+    if (btnWrap) btnWrap.style.display = 'none';
+    if (note) note.style.display = 'block';
+    html2canvas(box, { backgroundColor: '#ffffff' }).then(canvas => {
+      if (btnWrap) btnWrap.style.display = 'block';
+      if (note) note.style.display = 'none';
       const link = document.createElement('a');
       link.download = 'JKS-Donation-Receipt.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
     });
   };
+
   if (window.html2canvas) {
     runCapture();
   } else {
