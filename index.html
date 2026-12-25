@@ -853,7 +853,8 @@ form{background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:clamp(1
 
 <div id="receiptDownloadWrap" style="text-align: center; margin-top: 15px;">
   <button type="button" onclick="downloadReceiptImage()" style="background: #12305a; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer;">
-    📥 रसीद डाउनलोड करें (PNG)
+    📄 रसीद डाउनलोड करें (A4 PDF)
+
   </button>
 </div>
 <div id="receiptFooterNote" style="display: none; text-align: center; margin-top: 14px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #334155; font-weight: 500;">
@@ -1381,37 +1382,81 @@ function downloadJksThankYouCard(donorName) {
  
   link.click();
 }
- // 1. रसीद को PNG इमेज के रूप में डाउनलोड करने का फंक्शन
+ // 1. रसीद को सीधे A4 साइज PDF के रूप में डाउनलोड करने का फंक्शन
 function downloadReceiptImage() {
   const box = document.getElementById('receiptBox');
   if (!box) return;
   const btnWrap = document.getElementById('receiptDownloadWrap');
   const note = document.getElementById('receiptFooterNote');
-  const runCapture = () => {
+
+  const generateA4Pdf = () => {
     if (btnWrap) btnWrap.style.display = 'none';
     if (note) note.style.display = 'block';
-    html2canvas(box, { backgroundColor: '#ffffff' }).then(canvas => {
+
+    html2canvas(box, { backgroundColor: '#ffffff', scale: 2, useCORS: true }).then(canvas => {
       if (btnWrap) btnWrap.style.display = 'block';
       if (note) note.style.display = 'none';
-      const link = document.createElement('a');
-      link.download = 'JKS-Donation-Receipt.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      const margin = 10;
+      const maxW = pageWidth - (margin * 2);
+      const maxH = pageHeight - (margin * 2);
+
+      let imgWidth = maxW;
+      let imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      if (imgHeight > maxH) {
+        imgHeight = maxH;
+        imgWidth = (canvas.width * imgHeight) / canvas.height;
+      }
+
+      const xOffset = (pageWidth - imgWidth) / 2;
+      const yOffset = margin;
+
+      pdf.addImage(imgData, 'PNG', xOffset, yOffset, imgWidth, imgHeight);
+
+      const recNoEl = document.getElementById('recNo');
+      const recNo = recNoEl && recNoEl.innerText ? recNoEl.innerText.trim() : 'Receipt';
+      pdf.save(`JKS-Donation-${recNo}.pdf`);
     });
   };
 
+  const ensureJsPdfAndRun = () => {
+    if (window.jspdf && window.jspdf.jsPDF) {
+      generateA4Pdf();
+    } else {
+      const pdfScript = document.createElement('script');
+            pdfScript.src = 'https:' + String.fromCharCode(47, 47) + 'cdnjs' + '.cloudflare' + '.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+
+      pdfScript.onload = generateA4Pdf;
+      document.head.appendChild(pdfScript);
+    }
+  };
+
   if (window.html2canvas) {
-    runCapture();
+    ensureJsPdfAndRun();
   } else {
-    const script = document.createElement('script');
-                script.src = 'https://unpkg.com' + '/html2canvas@1.4.1/dist/html2canvas.min.js';
+   const h2cScript = document.createElement('script');
 
+          h2cScript.src = 'https:' + String.fromCharCode(47, 47) + 'cdnjs' + '.cloudflare' + '.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
 
-
-    script.onload = runCapture;
-    document.head.appendChild(script);
+    
+    h2cScript.onload = ensureJsPdfAndRun;
+    document.head.appendChild(h2cScript);
   }
 }
+
+
+   
+
+
+
 
 // 2. पेज रिफ्रेश होने पर भी आखिरी रसीद सुरक्षित रखना
 window.addEventListener('DOMContentLoaded', () => {
