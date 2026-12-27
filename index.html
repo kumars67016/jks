@@ -1416,26 +1416,17 @@ function downloadReceiptImage() {
       const imgData = canvas.toDataURL('image/png');
       const { jsPDF } = window.jspdf;
 
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
+              const pdf = new jsPDF('p', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
 
-      const margin = 10;
-      const maxW = pageWidth - (margin * 2);
-      const maxH = pageHeight - (margin * 2);
+        const imgWidth = 152.4;  // 6 इंच चौड़ाई (mm में)
+        const imgHeight = 254;   // 10 इंच लंबाई (mm में)
 
-      let imgWidth = maxW;
-      let imgHeight = (canvas.height * imgWidth) / canvas.width;
+        const xOffset = (pageWidth - imgWidth) / 2; // पेज के बीच में रखने के लिए
+        const yOffset = 20; // ऊपर से 20mm मार्जिन
 
-      if (imgHeight > maxH) {
-        imgHeight = maxH;
-        imgWidth = (canvas.width * imgHeight) / canvas.height;
-      }
+        pdf.addImage(imgData, 'PNG', xOffset, yOffset, imgWidth, imgHeight);
 
-      const xOffset = (pageWidth - imgWidth) / 2;
-      const yOffset = margin;
-
-      pdf.addImage(imgData, 'PNG', xOffset, yOffset, imgWidth, imgHeight);
 
       const recNoEl = document.getElementById('recNo');
       const recNo = recNoEl && recNoEl.innerText ? recNoEl.innerText.trim() : 'Receipt';
