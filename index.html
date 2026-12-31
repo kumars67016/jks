@@ -2485,7 +2485,180 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-  
+  <!-- ========== प्रोजेक्ट कोऑर्डिनेटर भर्ती आवेदन सेक्शन ========== -->
+<section id="recruitment-section" style="padding: 40px 15px; background: #f0f4f8; font-family: inherit;">
+    <style>
+        #recruitment-section * { box-sizing: border-box; }
+        .jks-card { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #cbd5e1; text-align: left; }
+        .jks-head { background: linear-gradient(135deg, #0b2e59, #1d4ed8); color: #fff; padding: 22px 15px; text-align: center; border-bottom: 4px solid #f59e0b; }
+        .jks-head h2 { color: #fde047; font-size: 22px; margin: 5px 0; }
+        .jks-badge { display: inline-block; background: #dc2626; color: #fff; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        .jks-info { background: #fffbeb; padding: 12px 15px; border-bottom: 1px solid #fde68a; font-size: 14px; color: #78350f; text-align: center; font-weight: 600; }
+        .jks-body { padding: 20px; }
+        .jks-sec { background: #eff6ff; color: #1e3a8a; border-left: 4px solid #1d4ed8; padding: 7px 12px; font-size: 15px; font-weight: bold; margin: 18px 0 12px 0; }
+        .jks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+        .jks-grp { margin-bottom: 12px; }
+        .jks-grp label { display: block; font-weight: 600; margin-bottom: 4px; color: #1e293b; font-size: 14px; }
+        .jks-grp input, .jks-grp select, .jks-grp textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: #f8fafc; }
+        .jks-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .jks-b1 { flex: 1; min-width: 220px; background: #1d4ed8; color: #fff; border: none; padding: 13px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        .jks-b2 { flex: 1; min-width: 220px; background: #16a34a; color: #fff; border: none; padding: 13px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+    </style>
+
+    <div class="jks-card">
+        <div class="jks-head">
+            <p style="font-size: 13px; margin: 0;">📢 आवश्यक सूचना / भर्ती विज्ञापन</p>
+            <h2>प्रोजेक्ट कोऑर्डिनेटर के पद पर नियुक्ति</h2>
+            <div class="jks-badge">अंतिम तिथि: 08 जनवरी 2027</div>
+        </div>
+
+        <div class="jks-info">
+            💰 वेतन: ₹12,000 + ₹500 मोबाइल + ₹3,000 TA | 🎓 योग्यता: स्नातक (Graduation) | 🏍️ स्वयं की बाइक व वैध DL अनिवार्य
+        </div>
+
+        <form class="jks-body" action="https://formsubmit.co" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="नया आवेदन: प्रोजेक्ट कोऑर्डिनेटर (JKS)">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="jks-sec">1. व्यक्तिगत विवरण (Personal Details)</div>
+            <div class="jks-grid">
+                <div class="jks-grp">
+                    <label>आवेदक का पूरा नाम *</label>
+                    <input type="text" id="jName" name="Full_Name" placeholder="पूरा नाम लिखें" required>
+                </div>
+                <div class="jks-grp">
+                    <label>पिता / पति का नाम *</label>
+                    <input type="text" id="jFather" name="Father_Name" placeholder="पिता या पति का नाम" required>
+                </div>
+                <div class="jks-grp">
+                    <label>जन्म तिथि *</label>
+                    <input type="date" id="jDob" name="DOB" required>
+                </div>
+                <div class="jks-grp">
+                    <label>लिंग (Gender) *</label>
+                    <select id="jGender" name="Gender" required>
+                        <option value="">-- चुनें --</option>
+                        <option value="पुरुष">पुरुष (Male)</option>
+                        <option value="महिला">महिला (Female)</option>
+                        <option value="अन्य">अन्य (Other)</option>
+                    </select>
+                </div>
+                <div class="jks-grp">
+                    <label>मोबाइल / WhatsApp नंबर *</label>
+                    <input type="tel" id="jPhone" name="Mobile" placeholder="10 अंकों का नंबर" pattern="[0-9]{10}" required>
+                </div>
+                <div class="jks-grp">
+                    <label>ईमेल आईडी *</label>
+                    <input type="email" id="jEmail" name="Email" placeholder="example@gmail.com" required>
+                </div>
+            </div>
+            <div class="jks-grp">
+                <label>वर्तमान पूरा पता (ग्राम/मोहल्ला, पोस्ट, जिला, पिनकोड) *</label>
+                <textarea id="jAddr" name="Address" rows="2" placeholder="अपना पूरा पता लिखें" required></textarea>
+            </div>
+
+            <div class="jks-sec">2. शैक्षणिक योग्यता एवं अनुभव</div>
+            <div class="jks-grid">
+                <div class="jks-grp">
+                    <label>उच्चतम योग्यता *</label>
+                    <select id="jQual" name="Qualification" required>
+                        <option value="">-- चुनें --</option>
+                        <option value="स्नातक (Graduation)">स्नातक (Graduation)</option>
+                        <option value="परास्नातक (PG / MSW)">परास्नातक (PG / MSW)</option>
+                    </select>
+                </div>
+                <div class="jks-grp">
+                    <label>विश्वविद्यालय / कॉलेज का नाम *</label>
+                    <input type="text" id="jUniv" name="University" placeholder="विश्वविद्यालय का नाम" required>
+                </div>
+            </div>
+            <div class="jks-grp">
+                <label>MSW / ग्रामीण विकास / NGO क्षेत्र में कार्य अनुभव (यदि हो तो):</label>
+                <input type="text" id="jExp" name="Experience" placeholder="उदाहरण: 2 वर्ष, संस्था का नाम (या 'नहीं' लिखें)">
+            </div>
+
+            <div class="jks-sec">3. अन्य आवश्यक शर्तें एवं दस्तावेज़</div>
+            <div class="jks-grid">
+                <div class="jks-grp">
+                    <label>क्या आपके पास स्वयं की बाइक है? *</label>
+                    <select id="jBike" name="Own_Bike" required>
+                        <option value="">-- चुनें --</option>
+                        <option value="हाँ">हाँ (Yes)</option>
+                        <option value="नहीं">नहीं (No)</option>
+                    </select>
+                </div>
+                <div class="jks-grp">
+                    <label>ड्राइविंग लाइसेंस (DL) नंबर *</label>
+                    <input type="text" id="jDL" name="DL_Number" placeholder="वैध DL नंबर लिखें" required>
+                </div>
+                <div class="jks-grp">
+                    <label>स्थानीय भाषा (हिंदी/अवधी) व कंप्यूटर ज्ञान? *</label>
+                    <select id="jSkill" name="Skills" required>
+                        <option value="हाँ, दोनों का ज्ञान है">हाँ, दोनों का ज्ञान है</option>
+                        <option value="केवल स्थानीय भाषा का ज्ञान है">केवल स्थानीय भाषा का ज्ञान है</option>
+                    </select>
+                </div>
+                <div class="jks-grp">
+                    <label>बायोडाटा / रिज्यूमे (CV - PDF/Word) *</label>
+                    <input type="file" name="CV_Resume" accept=".pdf,.doc,.docx" required>
+                </div>
+                <div class="jks-grp">
+                    <label>पासपोर्ट साइज फोटो (JPG/PNG) *</label>
+                    <input type="file" name="Photo" accept="image/*" required>
+                </div>
+                <div class="jks-grp">
+                    <label>ड्राइविंग लाइसेंस की कॉपी (Photo/PDF) *</label>
+                    <input type="file" name="DL_Copy" accept="image/*,.pdf" required>
+                </div>
+            </div>
+
+            <div style="background: #f1f5f9; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 13px;">
+                <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; margin: 0;">
+                    <input type="checkbox" required style="width: auto; margin-top: 3px;">
+                    <span>मैं प्रमाणित करता/करती हूँ कि उपरोक्त सभी जानकारी सत्य है और मेरे पास स्वयं की बाइक व वैध ड्राइविंग लाइसेंस उपलब्ध है।</span>
+                </label>
+            </div>
+
+            <div class="jks-btns">
+                <button type="submit" class="jks-b1">📩 दस्तावेज़ सहित ईमेल पर जमा करें</button>
+                <button type="button" onclick="jksSendWA()" class="jks-b2">💬 विवरण WhatsApp पर भेजें</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function jksSendWA() {
+            var n = document.getElementById('jName').value;
+            var f = document.getElementById('jFather').value;
+            var p = document.getElementById('jPhone').value;
+            var q = document.getElementById('jQual').value;
+            var b = document.getElementById('jBike').value;
+            var d = document.getElementById('jDL').value;
+            var a = document.getElementById('jAddr').value;
+
+            if (!n || !p || !q) {
+                alert("कृपया पहले अपना नाम, मोबाइल नंबर और योग्यता भरें!");
+                return;
+            }
+
+            var text = "*जन कल्याण संस्थान - प्रोजेक्ट कोऑर्डिनेटर आवेदन*%0A" +
+                       "*नाम:* " + n + "%0A" +
+                       "*पिता/पति:* " + f + "%0A" +
+                       "*मोबाइल:* " + p + "%0A" +
+                       "*योग्यता:* " + q + "%0A" +
+                       "*स्वयं की बाइक:* " + b + "%0A" +
+                       "*DL नंबर:* " + d + "%0A" +
+                       "*पता:* " + a + "%0A" +
+                       "_(कृपया अपना बायोडाटा/CV भी यहाँ भेजें)_";
+
+            var waNum = "918726999460";
+            window.open("https://wa.me" + waNum + "?text=" + text, "_blank");
+        }
+    </script>
+</section>
+<!-- ========== भर्ती आवेदन सेक्शन समाप्त ========== -->
+
 
 </body>
 </html>
